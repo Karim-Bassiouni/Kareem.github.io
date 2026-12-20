@@ -1,7 +1,7 @@
 /* Shared motion: reveal on scroll, card tilt, count-up numbers, and a motion on/off switch. */
 (function(){
   var KT=window.KT=window.KT||{},fx=KT.fx={};
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm=false;
   try{if(localStorage.getItem('pf_motion')==='off')calm=true}catch(e){}
   fx.calm=calm;
   fx.count=function(el,to,suffix){suffix=suffix||'';if(!el)return;if(calm||!('requestAnimationFrame' in window)){el.textContent=to+suffix;return}

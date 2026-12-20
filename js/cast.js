@@ -3,7 +3,7 @@
    The crew lives on every page: walks with swinging legs and arms, keeps its distance from the others, hops, waves, sleeps. */
 (function(){
   var KT=window.KT=window.KT||{},C=KT.cast={};
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm=false;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   if(ls('pf_motion')==='off')calm=true;
   var BASE='assets/cs/';

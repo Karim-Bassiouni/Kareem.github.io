@@ -5,7 +5,7 @@
   U.$=function(s,r){return(r||document).querySelector(s)};
   U.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   U.esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  U.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  U.calm=false;
   U.safe=function(f){try{return f()}catch(e){return null}};
   var th=U.safe(function(){return localStorage.getItem('pf_theme')});if(th)document.documentElement.dataset.theme=th;
   U.toast=function(m){var t=U.$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.append(t)}

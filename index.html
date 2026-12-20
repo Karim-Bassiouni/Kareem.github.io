@@ -131,7 +131,7 @@ footer{text-align:center;padding:50px 0 190px}
 .photos{height:400px}
 nav a.link{display:none}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -268,7 +268,7 @@ nav a.link{display:none}
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=false;
 const T={ar:{
 nAbout:'عني',nSkills:'مهاراتي',nJourney:'رحلتي',nProjects:'مشاريعي',nTrain:'خطة التدريب',
 name:'كريم محمد',intro:'أخصائي دعم فني خريج فيزياء وحاسب. بشخّص مشاكل الأجهزة والبرامج والشبكة وبحلها، وهدفي أبقى مهندس شبكات.',

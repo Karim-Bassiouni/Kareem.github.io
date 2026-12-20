@@ -1,7 +1,7 @@
 /* Moving background: a drifting network, packets that hop from node to node, and floating devices. */
 (function(){
   var cv=document.getElementById('net');if(!cv)return;
-  var g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,pts=[],pk=[],dev=[],W,H,mx=-999,my=-999,px=0,py=0;
+  var g=cv.getContext('2d'),calm=false,pts=[],pk=[],dev=[],W,H,mx=-999,my=-999,px=0,py=0;
   try{if(localStorage.getItem('pf_motion')==='off')calm=true}catch(e){}
   var ICONS=['🖥️','🌐','📡','🛠️','🔒','💾','🖨️','🔌','📶'];
   function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
