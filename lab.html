@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لاب Cisco | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.wrap{max-width:1280px}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:22px 0}
+.m{text-align:start;border-radius:22px;padding:18px 22px;line-height:1.7;font-size:18px}.m b{display:block;font-size:21px}.m small{display:block;color:var(--soft);font-weight:400;font-size:16px}.m.pass{border-color:var(--cyan)}
+.goal{background:var(--bg2);border:2px dashed var(--yellow);border-radius:22px;padding:20px 26px;margin:20px 0;font-size:19px}.goal b{font-size:23px}
+.goal ul{margin:6px 0 0;padding-inline-start:20px}.goal li.ok{color:var(--cyan)}.goal li.ok::marker{content:"✓ "}
+#term{direction:ltr;text-align:left;background:#05101e;color:#cfe8ff;border:2px solid var(--line);border-radius:20px;padding:20px 24px;height:clamp(520px,66vh,760px);overflow:auto;font:17px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;cursor:text}
+#term .in{display:flex;gap:0}#term input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;padding:0}
+#term .ok{color:#31d6c8}#term .err{color:#ff8f84}
+.hint{margin-top:12px}.hint pre{direction:ltr;text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:16px 20px;white-space:pre-wrap;font:16px/1.7 ui-monospace,Menlo,Consolas,monospace}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>لاب Cisco تفاعلي</h1>
+<p>محاكي بسيط لسطر أوامر Cisco IOS. اختار مهمة، اكتب الأوامر بنفسك، ولما الأهداف كلها تتحقق المهمة بتتسجل في إنجازاتك. بيفهم الاختصارات زي <code>conf t</code> و <code>int g0/0</code> و <code>sh ip int br</code>. ده محاكي مبسّط للتدريب، مش بديل لـ Packet Tracer.</p></header>
+<div class="ms" id="ms"></div>
+<div class="goal" id="goal"></div>
+<div id="term" role="application" aria-label="Cisco CLI terminal"></div>
+<div class="actions" style="font-size:18px"><button type="button" id="reset">ابدأ المهمة من الأول</button><button type="button" id="hintb">اعرض الحل</button></div>
+<div class="hint" id="hint" hidden></div>
+</div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui,$=U.$;U.nav('lab.html');U.bar();
+var MS=[
+ {id:'m1',dev:'router',t:'إعداد أول راوتر',d:'اسم وعنوان وتفعيل',skills:['Cisco IOS CLI','IP Addressing'],
+  goals:[['hostname اسمه R1',function(s){return s.hostname==='R1'}],['Gi0/0 عنوانه 192.168.1.1 والماسك 255.255.255.0',function(s){var i=s.ifs['GigabitEthernet0/0'];return i.ip==='192.168.1.1'&&i.mask==='255.255.255.0'}],['Gi0/0 شغّال (no shutdown)',function(s){return!s.ifs['GigabitEthernet0/0'].shut}]],
+  hint:'enable\nconfigure terminal\nhostname R1\ninterface gigabitethernet0/0\nip address 192.168.1.1 255.255.255.0\nno shutdown\nend'},
+ {id:'m2',dev:'switch',t:'VLAN على السويتش',d:'VLAN 10 باسم SALES',skills:['VLANs','Switching'],
+  goals:[['VLAN 10 موجودة واسمها SALES',function(s){return s.vlans[10]==='SALES'}],['Fa0/1 بورت access',function(s){return s.ifs['FastEthernet0/1'].mode==='access'}],['Fa0/1 في VLAN 10',function(s){return s.ifs['FastEthernet0/1'].vlan===10}]],
+  hint:'enable\nconfigure terminal\nvlan 10\nname SALES\nexit\ninterface fastethernet0/1\nswitchport mode access\nswitchport access vlan 10\nend\nshow vlan brief'},
+ {id:'m3',dev:'router',t:'ربط شبكتين واختبار ping',d:'عنوانين وping وحفظ',skills:['Routing','Troubleshooting'],
+  goals:[['Gi0/0 عنوان 10.0.0.1 /24 وشغّال',function(s){var i=s.ifs['GigabitEthernet0/0'];return i.ip==='10.0.0.1'&&i.mask==='255.255.255.0'&&!i.shut}],['Gi0/1 عنوان 172.16.0.1 /30 (255.255.255.252) وشغّال',function(s){var i=s.ifs['GigabitEthernet0/1'];return i.ip==='172.16.0.1'&&i.mask==='255.255.255.252'&&!i.shut}],['ping 10.0.0.2 نجح',function(s){return s.pinged['10.0.0.2']}],['اتحفظت الإعدادات (write memory)',function(s){return s.saved}]],
+  hint:'enable\nconfigure terminal\ninterface g0/0\nip address 10.0.0.1 255.255.255.0\nno shutdown\nexit\ninterface g0/1\nip address 172.16.0.1 255.255.255.252\nno shutdown\nend\nping 10.0.0.2\nwrite memory'},
+ {id:'m4',dev:'router',t:'تأمين وتوثيق',d:'secret وdescription',skills:['Device Hardening','Documentation'],
+  goals:[['enable secret متظبط',function(s){return!!s.secret}],['وصف Gi0/0 هو TO-SWITCH',function(s){return s.ifs['GigabitEthernet0/0'].desc==='TO-SWITCH'}],['اتحفظت الإعدادات',function(s){return s.saved}]],
+  hint:'enable\nconfigure terminal\nenable secret Cisco123\ninterface g0/0\ndescription TO-SWITCH\nend\nwrite memory'}];
+var cur=null,S=null,hist=[],hi=0;
+function fresh(dev){var n=dev==='router'?['GigabitEthernet0/0','GigabitEthernet0/1']:['FastEthernet0/1','FastEthernet0/2','FastEthernet0/3','FastEthernet0/4','GigabitEthernet0/1'],ifs={};
+  n.forEach(function(x){ifs[x]={ip:'',mask:'',shut:true,desc:'',mode:'dynamic',vlan:1}});
+  return{dev:dev,hostname:dev==='router'?'Router':'Switch',mode:'user',ifs:ifs,cur:null,vlans:{1:'default'},vcur:null,secret:'',saved:false,pinged:{}}}
+function canon(s){var m=/^([a-z]+)\s*(\d+\/\d+)$/i.exec(s.replace(/\s+/g,''));if(!m)return null;var p=m[1].toLowerCase(),f=p.indexOf('g')===0?'GigabitEthernet':p.indexOf('f')===0?'FastEthernet':null;return f?f+m[2]:null}
+function short(n){return n.replace('GigabitEthernet','Gi').replace('FastEthernet','Fa')}
+function ipOk(s){var p=s.split('.');return p.length===4&&p.every(function(x){return/^\d+$/.test(x)&&+x<256})}
+function net(ip,m){return ip.split('.').map(function(x,i){return+x&+m.split('.')[i]}).join('.')}
+var C={user:[['enable',function(s){s.mode='priv';return''}],['exit',function(){return null}]],
+ priv:[['configure terminal',function(s){s.mode='config';return'Enter configuration commands, one per line.  End with CNTL/Z.'}],
+  ['show running-config',function(s){var o='hostname '+s.hostname+'\n'+(s.secret?'enable secret 5 $1$xxxx\n':'')+'!';Object.keys(s.ifs).forEach(function(n){var i=s.ifs[n];o+='\ninterface '+n+(i.desc?'\n description '+i.desc:'')+(s.dev==='switch'&&i.mode==='access'?'\n switchport mode access'+(i.vlan!==1?'\n switchport access vlan '+i.vlan:''):'')+(s.dev==='router'?(i.ip?'\n ip address '+i.ip+' '+i.mask:'\n no ip address'):'')+(i.shut?'\n shutdown':'')+'\n!'});return o}],
+  ['show ip interface brief',function(s){var o='Interface              IP-Address      Status                Protocol';Object.keys(s.ifs).forEach(function(n){var i=s.ifs[n];o+='\n'+(short(n)).padEnd(22)+(i.ip||'unassigned').padEnd(16)+(i.shut?'administratively down':'up').padEnd(22)+(i.shut?'down':'up')});return o}],
+  ['show vlan brief',function(s){if(s.dev!=='switch')return'% Invalid input detected';var o='VLAN Name                             Ports\n---- -------------------------------- ----------------';Object.keys(s.vlans).forEach(function(v){var p=Object.keys(s.ifs).filter(function(n){return s.ifs[n].vlan==v}).map(short).join(', ');o+='\n'+String(v).padEnd(5)+s.vlans[v].padEnd(33)+p});return o}],
+  ['ping <ip>',function(s,a){var ip=a[0];if(!ipOk(ip))return'% Invalid input detected';var ok=false;Object.keys(s.ifs).forEach(function(n){var i=s.ifs[n];if(!i.ip||i.shut)return;if(i.ip===ip||(net(ip,i.mask)===net(i.ip,i.mask)&&ip.split('.')[3]==='2'&&ip!==i.ip))ok=true});
+    if(ok)s.pinged[ip]=true;return'Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to '+ip+', timeout is 2 seconds:\n'+(ok?'!!!!!\nSuccess rate is 100 percent (5/5)':'.....\nSuccess rate is 0 percent (0/5)')}],
+  ['write memory',function(s){s.saved=true;return'Building configuration...\n[OK]'}],['write',function(s){s.saved=true;return'Building configuration...\n[OK]'}],['copy running-config startup-config',function(s){s.saved=true;return'Destination filename [startup-config]?\nBuilding configuration...\n[OK]'}],
+  ['disable',function(s){s.mode='user';return''}],['exit',function(s){s.mode='user';return''}]],
+ config:[['hostname <n>',function(s,a){s.hostname=a[0];s.saved=false;return''}],['enable secret <p>',function(s,a){s.secret=a[0];s.saved=false;return''}],
+  ['interface <i>',function(s,a){var n=canon(a.join(''));if(!n||!s.ifs[n])return'% Invalid interface';s.cur=n;s.mode='if';return''}],
+  ['vlan <v>',function(s,a){if(s.dev!=='switch')return'% Invalid input detected';var v=+a[0];if(!(v>=1&&v<=4094))return'% Invalid input detected';if(!s.vlans[v])s.vlans[v]='VLAN'+String(v).padStart(4,'0');s.vcur=v;s.mode='vlan';s.saved=false;return''}],
+  ['end',function(s){s.mode='priv';return''}],['exit',function(s){s.mode='priv';return''}]],
+ if:[['ip address <ip> <m>',function(s,a){if(s.dev!=='router')return'% Invalid input detected';if(!ipOk(a[0])||!ipOk(a[1]))return'% Invalid input detected';var i=s.ifs[s.cur];i.ip=a[0];i.mask=a[1];s.saved=false;return''}],
+  ['no shutdown',function(s){s.ifs[s.cur].shut=false;s.saved=false;return'%LINK-5-CHANGED: Interface '+s.cur+', changed state to up'}],['shutdown',function(s){s.ifs[s.cur].shut=true;return''}],
+  ['description <t>',function(s,a){s.ifs[s.cur].desc=a.join(' ');s.saved=false;return''}],
+  ['switchport mode access',function(s){if(s.dev!=='switch')return'% Invalid input detected';s.ifs[s.cur].mode='access';s.saved=false;return''}],
+  ['switchport access vlan <v>',function(s,a){if(s.dev!=='switch')return'% Invalid input detected';var v=+a[0];if(!s.vlans[v])s.vlans[v]='VLAN'+String(v).padStart(4,'0');s.ifs[s.cur].vlan=v;s.saved=false;return''}],
+  ['interface <i>',function(s,a){var n=canon(a.join(''));if(!n||!s.ifs[n])return'% Invalid interface';s.cur=n;return''}],
+  ['exit',function(s){s.mode='config';return''}],['end',function(s){s.mode='priv';return''}]],
+ vlan:[['name <n>',function(s,a){s.vlans[s.vcur]=a[0];return''}],['exit',function(s){s.mode='config';return''}],['end',function(s){s.mode='priv';return''}]]};
+function run(line){
+  var t=line.trim().split(/\s+/).filter(Boolean);if(!t.length)return'';
+  if(t[0].toLowerCase()==='do'&&S.mode!=='user'&&S.mode!=='priv')return run0(t.slice(1),C.priv);
+  return run0(t,C[S.mode])}
+function run0(t,tabs){
+  for(var k=0;k<tabs.length;k++){var pat=tabs[k][0].split(' '),a=[],ok=true,ti=0;
+    for(var j=0;j<pat.length&&ok;j++){var w=pat[j];
+      if(w==='<i>'||w==='<t>'){if(ti>=t.length)ok=false;else{a=a.concat(t.slice(ti));ti=t.length}}
+      else if(w.charAt(0)==='<'){if(ti>=t.length)ok=false;else a.push(t[ti++])}
+      else if(ti>=t.length||w.indexOf(t[ti].toLowerCase())!==0)ok=false;
+      else ti++}
+    if(ok&&ti===t.length)return tabs[k][1](S,a)}
+  return"% Invalid input detected at '^' marker."}
+function prompt(){var h=S.hostname,m={user:'>',priv:'#',config:'(config)#',if:'(config-if)#',vlan:'(config-vlan)#'}[S.mode];return h+m}
+var term=$('#term');
+function draw(extra){var out=term.dataset.log||'';term.innerHTML='';var pre=document.createElement('span');pre.textContent=out;term.append(pre);
+  var d=document.createElement('div');d.className='in';var p=document.createElement('span');p.textContent=prompt()+' ';var i=document.createElement('input');i.id='cmd';i.setAttribute('aria-label','command');i.autocomplete='off';i.spellcheck=false;d.append(p,i);term.append(d);i.focus({preventScroll:true});term.scrollTop=term.scrollHeight;
+  i.onkeydown=function(e){if(e.key==='Enter'){var v=i.value;exec(v)}else if(e.key==='ArrowUp'){if(hist.length){hi=Math.max(0,hi-1);i.value=hist[hi]||''}e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);i.value=hist[hi]||'';e.preventDefault()}}}
+function exec(v){var o=run(v);term.dataset.log=(term.dataset.log||'')+prompt()+' '+v+'\n';if(v.trim()){hist.push(v);hi=hist.length}
+  if(o===null){term.dataset.log+='(في السيناريو ده مفيش خروج من الجلسة)\n'}else if(o){term.dataset.log+=o+'\n'}draw();goals()}
+term.onclick=function(){var i=$('#cmd');if(i)i.focus()};
+function goals(){var all=true,h='<b>'+U.esc(cur.t)+'</b> <small>('+(cur.dev==='router'?'Router':'Switch')+')</small><ul>';
+  cur.goals.forEach(function(g){var ok=g[1](S);if(!ok)all=false;h+='<li class="'+(ok?'ok':'')+'">'+U.esc(g[0])+'</li>'});$('#goal').innerHTML=h+'</ul>';
+  if(all&&!KT.custom.all()['lab-'+cur.id]){var ok=KT.custom.put('lab-'+cur.id,{title:{ar:'لاب Cisco CLI: '+cur.t,en:'Cisco CLI lab: '+cur.id},type:'lab',source:{name:'Cisco CLI Simulator',url:null},skills:cur.skills,date:KT.today(),note:'اتحلّت في المحاكي'});
+    if(ok){U.toast('المهمة اتحلّت ✓ واتسجلت في إنجازاتك');U.burst(innerWidth/2,innerHeight/3)}else if(KT.remote&&!KT.auth.isOwner()){/* visitor: toast already shown by store */}}
+  list()}
+function list(){var done=KT.custom.all();$('#ms').innerHTML=MS.map(function(m){return'<button type="button" class="m'+(done['lab-'+m.id]?' pass':'')+'" data-id="'+m.id+'" aria-pressed="'+(cur&&cur.id===m.id)+'"><b>'+U.esc(m.t)+'</b><small>'+U.esc(m.d)+'</small><small>'+(done['lab-'+m.id]?'اتحلّت ✓':'لسه')+'</small></button>'}).join('')}
+function start(id){cur=MS.filter(function(m){return m.id===id})[0];S=fresh(cur.dev);hist=[];term.dataset.log='';$('#hint').hidden=true;$('#hint').innerHTML='';draw();goals()}
+$('#ms').addEventListener('click',function(e){var b=e.target.closest('.m');if(b)start(b.dataset.id)});
+$('#reset').onclick=function(){start(cur.id)};
+$('#hintb').onclick=function(){var h=$('#hint');h.hidden=!h.hidden;if(!h.hidden){h.innerHTML='<p class="small">جرّب بنفسك الأول، وبعدين قارن:</p><pre></pre>';h.querySelector('pre').textContent=cur.hint}};
+start('m1');
+</script>
+</body>
+</html>

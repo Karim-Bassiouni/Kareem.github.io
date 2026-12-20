@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات الشبكات | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.inrow{display:flex;gap:10px;flex-wrap:wrap}.inrow input{flex:1;min-width:180px;direction:ltr}
+table.o{width:100%;border-collapse:collapse;margin-top:14px;direction:ltr;text-align:left}
+table.o td{padding:6px 8px;border-bottom:1px solid var(--line)}table.o td:first-child{color:var(--soft);width:42%}
+.bits{direction:ltr;font-family:ui-monospace,Consolas,monospace;word-break:break-all;margin-top:10px;color:var(--cyan)}
+.bits b{color:var(--yellow)}
+.err{color:var(--coral);margin-top:10px;min-height:1.6em}
+.qbox{margin-top:14px}.qbox h3{font-size:19px;direction:ltr;text-align:left}
+.fb{margin-top:10px;min-height:1.6em}.fb.ok{color:var(--cyan)}.fb.no{color:var(--coral)}
+.scorebar{display:flex;gap:16px;margin-top:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>أدوات الشبكات</h1><p>حاسبة Subnetting، ووضع تدريب بيعطيك سؤال عشوائي وإنت تحسبه بإيدك وبعدين تتأكد.</p></header>
+<div class="grid2">
+ <section class="panel">
+  <h2 style="font-size:22px">حاسبة IPv4</h2>
+  <label class="l" for="ip">العنوان مع الـ Prefix (مثال: 192.168.10.37/26)</label>
+  <div class="inrow"><input class="f" id="ip" value="192.168.10.37/26" inputmode="text" autocomplete="off" spellcheck="false"><button type="button" class="btn main" id="go">احسب</button></div>
+  <div class="err" id="err" role="alert"></div>
+  <table class="o" id="out"></table>
+  <div class="bits" id="bits"></div>
+  <p class="small">اللي قبل العلامة | هو جزء الشبكة، واللي بعدها جزء الـ Host.</p>
+ </section>
+ <section class="panel">
+  <h2 style="font-size:22px">تدريب Subnetting</h2>
+  <p class="small">احسب الإجابة بإيدك الأول، وبعدها اكتبها.</p>
+  <div class="qbox"><h3 id="qt"></h3>
+   <input class="f" id="ans" dir="ltr" autocomplete="off" spellcheck="false" aria-label="إجابتك">
+   <div class="actions"><button type="button" class="btn main" id="chk">تأكد</button><button type="button" id="nxt">سؤال جديد</button></div>
+   <div class="fb" id="fb" role="status"></div>
+   <div class="scorebar"><span>صح: <b id="sOk">0</b></span><span>غلط: <b id="sNo">0</b></span><span>تسلسل: <b id="sSt">0</b></span></div>
+  </div>
+ </section>
+</div>
+</div>
+<script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui,$=U.$;U.nav('tools.html');U.bar();
+function toInt(a){return((a[0]<<24)|(a[1]<<16)|(a[2]<<8)|a[3])>>>0}
+function toIp(n){return[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
+function maskOf(p){return p===0?0:(0xFFFFFFFF<<(32-p))>>>0}
+function parse(s){var m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);if(!m)return null;
+  var o=m.slice(1,5).map(Number),p=+m[5];if(o.some(function(x){return x>255})||p>32)return null;return{ip:toInt(o),p:p}}
+function calc(ip,p){var m=maskOf(p),net=(ip&m)>>>0,bc=(net|(~m>>>0))>>>0,size=Math.pow(2,32-p);
+  var hosts=p>=31?(p===31?2:1):size-2,first=p>=31?net:net+1,last=p>=31?bc:bc-1;
+  return{ip:ip,p:p,mask:m,net:net,bc:bc,hosts:hosts,first:first,last:last,wild:(~m>>>0)}}
+function show(){
+  var r=parse($('#ip').value);$('#err').textContent='';
+  if(!r){$('#err').textContent='اكتب العنوان بالشكل ده: 192.168.10.37/26';$('#out').innerHTML='';$('#bits').innerHTML='';return}
+  var c=calc(r.ip,r.p),rows=[['Network address',toIp(c.net)+'/'+c.p],['Subnet mask',toIp(c.mask)],['Wildcard mask',toIp(c.wild)],['Broadcast address',toIp(c.bc)],['First usable host',toIp(c.first)],['Last usable host',toIp(c.last)],['Usable hosts',String(c.hosts)],['Block size (increment)',String(c.p===0?256:Math.pow(2,8*(Math.floor((c.p-1)/8)+1)-c.p))]];
+  $('#out').innerHTML=rows.map(function(x){return'<tr><td>'+x[0]+'</td><td><b>'+x[1]+'</b></td></tr>'}).join('');
+  var bin=c.ip.toString(2).padStart(32,'0'),s='';for(var i=0;i<32;i++){s+=(i===c.p&&i>0?' | ':'')+(i%8===0&&i>0&&i!==c.p?'.':'')+bin[i]}
+  $('#bits').innerHTML='binary: '+s}
+$('#go').onclick=show;$('#ip').addEventListener('keydown',function(e){if(e.key==='Enter')show()});show();
+/* practice */
+var st={ok:0,no:0,streak:0},q=null;
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function newQ(){
+  var p=rnd(20,30),ip=toInt([rnd(10,200),rnd(0,255),rnd(0,255),rnd(1,254)]),c=calc(ip,p),t=rnd(0,3);
+  var kind=[['network','What is the network address of '+toIp(ip)+'/'+p+'?',toIp(c.net)],['broadcast','What is the broadcast address of '+toIp(ip)+'/'+p+'?',toIp(c.bc)],['hosts','How many usable hosts are in /'+p+'?',String(c.hosts)],['mask','What is the subnet mask for /'+p+'?',toIp(c.mask)]][t];
+  q={a:kind[2]};$('#qt').textContent=kind[1];$('#ans').value='';$('#fb').textContent='';$('#fb').className='fb';$('#ans').focus()}
+function check(){var v=$('#ans').value.trim();if(!v)return;var ok=v===q.a,f=$('#fb');
+  if(ok){st.ok++;st.streak++;f.className='fb ok';f.textContent='صح.'}else{st.no++;st.streak=0;f.className='fb no';f.textContent='غلط. الإجابة: '+q.a}
+  $('#sOk').textContent=st.ok;$('#sNo').textContent=st.no;$('#sSt').textContent=st.streak}
+$('#chk').onclick=check;$('#nxt').onclick=newQ;$('#ans').addEventListener('keydown',function(e){if(e.key==='Enter')check()});newQ();
+</script>
+</body>
+</html>

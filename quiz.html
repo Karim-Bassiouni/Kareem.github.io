@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كويزات | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.modes .badge{background:var(--coral);color:#fff;border-radius:20px;padding:0 8px;margin-inline-start:6px;font-size:12px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.wk{text-align:start;border-radius:18px;padding:10px 14px;line-height:1.5}
+.wk b{display:block}
+.wk small{color:var(--soft);font-weight:400}
+.wk.pass{border-color:var(--cyan)}
+.q{background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:16px 20px;margin:12px 0}
+.q h3{font-size:18px;margin-bottom:8px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.q label:hover{border-color:var(--line)}
+.q input{accent-color:var(--cyan);margin-top:6px}
+.q.ok{border-color:var(--cyan)}.q.no{border-color:var(--coral)}
+.q label.right{background:#31d6c833;border-color:var(--cyan)}
+.q label.wrong{background:#ff6f6133;border-color:var(--coral)}
+.q .why{display:none;margin-top:8px;color:var(--soft)}
+.q.done .why{display:block}
+.result{margin:18px 0;padding:18px 22px;border-radius:22px;border:2px solid var(--yellow);display:none}
+.result.show{display:block}
+.result b{font:800 34px "Baloo Bhaijaan 2",sans-serif;color:var(--yellow)}
+.empty{border:2px dashed var(--line);border-radius:20px;padding:20px;color:var(--soft)}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>كويزات</h1>
+<p>4 أسئلة لكل أسبوع. لو جبت 3 من 4 على الأقل، مهمة "اختبار الأسبوع" بتتعلّم تلقائياً في خطتك وبتظهر في إنجازاتك. اللي بتغلط فيه بيرجعلك في المراجعة بعد يوم، ثم 3 أيام، ثم أسبوع، ثم شهر.</p></header>
+<div class="modes">
+  <button class="chip" id="mWeek" aria-pressed="true" type="button">اختبار أسبوع</button>
+  <button class="chip" id="mReview" aria-pressed="false" type="button">مراجعة اليوم <span class="badge" id="dueN">0</span></button>
+  <button class="chip" id="mAi" aria-pressed="false" type="button" hidden>أسئلة AI</button>
+</div>
+<div class="row" id="aiBar" hidden><button type="button" class="btn main" id="gen">ولّد 4 أسئلة جديدة للأسبوع ده</button><p class="small" id="genMsg" role="status"></p></div>
+<div id="weekPick" class="weeks"></div>
+<div id="quiz"></div>
+<div class="row" id="actions" style="display:none"><button type="button" id="grade" class="btn main">صحّح إجاباتي</button><button type="button" id="again">اختبار جديد بترتيب مختلف</button></div>
+<div class="result" id="result" role="status"></div>
+</div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/quiz-bank.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui,$=U.$,$$=U.$$,Q=KT.quiz,bank=KT.quizBank,mode='week',week=1,current=[],graded=false;
+U.nav('quiz.html');U.bar();
+function curWeek(){var w=KT.curriculum.weeks,P=KT.progress;for(var i=0;i<w.length;i++){var q=w[i].tasks.filter(function(t){return t.type==='quiz'})[0];if(q&&P.status(q.id)!=='done')return w[i].n}return 1}
+week=curWeek();
+function picker(){
+  $('#weekPick').style.display=mode!=='review'?'grid':'none';
+  $('#weekPick').innerHTML=KT.curriculum.weeks.map(function(w){var b=Q.best(w.n),pass=b&&b.score/b.total>=.75;
+    return'<button type="button" class="wk'+(pass?' pass':'')+'" data-w="'+w.n+'" aria-pressed="'+(w.n===week)+'"><b>الأسبوع '+w.n+'</b><small>'+U.esc(w.ar)+'</small><small>'+(b?'أحسن نتيجة: '+b.score+'/'+b.total:'لسه')+'</small></button>'}).join('');
+  $$('#weekPick .wk').forEach(function(b){if(b.getAttribute('aria-pressed')==='true'){b.style.borderColor='var(--yellow)'}})}
+function build(){
+  graded=false;$('#result').className='result';
+  var items=[];
+  if(mode==='week'){(bank[week]||[]).forEach(function(q,i){items.push({id:'w'+week+'-'+i,q:q})})}
+  else if(mode==='ai'){U.shuffle(KT.ai.pool(week)).slice(0,4).forEach(function(q,i){if(q&&q.o&&q.o.length===4)items.push({id:'ai-'+week+'-'+i,q:q})})}
+  else{Q.due().slice(0,10).forEach(function(id){var m=id.match(/^w(\d+)-(\d+)$/);if(m&&bank[m[1]]&&bank[m[1]][m[2]])items.push({id:id,q:bank[m[1]][m[2]]})})}
+  current=U.shuffle(items).map(function(it){var order=U.shuffle([0,1,2,3]);return{id:it.id,q:it.q,order:order}});
+  $('#dueN').textContent=Q.due().length;
+  if(!current.length){$('#quiz').innerHTML='<div class="empty">'+(mode==='review'?'مفيش مراجعة مستحقة النهارده. كمّل اختبارات الأسابيع وهترجعلك الأسئلة اللي غلطت فيها.':mode==='ai'?'مفيش أسئلة AI للأسبوع ده لسه. دوس "ولّد 4 أسئلة جديدة".':'مفيش أسئلة للأسبوع ده.')+'</div>';$('#actions').style.display='none';return}
+  renderQs()}
+function renderQs(){
+  $('#quiz').innerHTML=current.map(function(c,i){return'<fieldset class="q" data-i="'+i+'" style="border:2px solid var(--line)"><legend class="small">سؤال '+(i+1)+' من '+current.length+'</legend><h3>'+U.esc(c.q.q)+'</h3>'+
+    c.order.map(function(oi){return'<label><input type="radio" name="q'+i+'" value="'+oi+'"><span dir="auto">'+U.esc(c.q.o[oi])+'</span></label>'}).join('')+'<div class="why"></div></fieldset>'}).join('');
+  $('#actions').style.display='grid';$('#grade').disabled=false}
+function grade(){
+  if(graded)return;var score=0,answered=0;
+  current.forEach(function(c,i){var f=$('.q[data-i="'+i+'"]'),sel=f.querySelector('input:checked');if(sel)answered++});
+  if(answered<current.length){U.toast('جاوب على كل الأسئلة الأول ('+answered+' من '+current.length+')');return}
+  graded=true;$('#grade').disabled=true;
+  current.forEach(function(c,i){var f=$('.q[data-i="'+i+'"]'),sel=f.querySelector('input:checked'),ok=+sel.value===c.q.a;if(ok)score++;
+    f.classList.add('done',ok?'ok':'no');$$('label',f).forEach(function(l){var v=+l.querySelector('input').value;l.querySelector('input').disabled=true;if(v===c.q.a)l.classList.add('right');else if(l.contains(sel)&&!ok)l.classList.add('wrong')});
+    f.querySelector('.why').textContent=(ok?'صح. ':'الإجابة الصحيحة: '+c.q.o[c.q.a]+'. ')+c.q.e;if(mode!=='ai')Q.answer(c.id,ok)});
+  var total=current.length,pass=score/total>=.75,r=$('#result'),extra='';
+  if(mode==='week'){Q.saveResult(week,score,total);
+    var qt=KT.curriculum.weeks[week-1].tasks.filter(function(t){return t.type==='quiz'})[0];
+    if(pass&&qt){KT.progress.set(qt.id,'done',{note:'نتيجة الاختبار: '+score+'/'+total});extra=' اتسجل في إنجازاتك: '+qt.ar+'.';var b=$('#grade').getBoundingClientRect();U.burst(b.left+b.width/2,b.top)}
+    else if(!pass)extra=' محتاج '+Math.ceil(total*.75)+' من '+total+' عشان يتسجل الإنجاز. راجع الشرح وجرّب تاني.'}
+  r.className='result show';r.innerHTML='<b>'+score+' / '+total+'</b><p>'+(pass?'ممتاز.':'قربت.')+extra+'</p>';
+  $('#dueN').textContent=Q.due().length;picker();r.scrollIntoView({behavior:U.calm?'auto':'smooth',block:'center'})}
+$('#grade').onclick=grade;$('#again').onclick=build;
+$('#weekPick').addEventListener('click',function(e){var b=e.target.closest('.wk');if(!b)return;week=+b.dataset.w;picker();build()});
+function setMode(m){mode=m;$('#mAi').setAttribute('aria-pressed',m==='ai');$('#aiBar').hidden=m!=='ai';$('#mWeek').setAttribute('aria-pressed',m==='week');$('#mReview').setAttribute('aria-pressed',m==='review');picker();build()}
+$('#mAi').onclick=function(){setMode('ai')};
+function aiShow(){$('#mAi').hidden=!(KT.remote&&KT.auth.isOwner())}
+$('#gen').onclick=function(){var w=KT.curriculum.weeks[week-1],m=$('#genMsg'),b=$('#gen');b.disabled=true;m.textContent='الـ AI بيكتب الأسئلة...';
+  KT.ai.call({mode:'generate',week:week,title:w.ar,topics:w.tasks.map(function(t){return t.ar}).slice(0,14),count:4}).then(function(j){
+    var qs=(j.questions||[]).filter(function(q){return q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4});
+    if(!qs.length)throw new Error('empty');KT.ai.addQuestions(week,qs);m.textContent='اتضاف '+qs.length+' أسئلة.';
+    graded=false;current=qs.map(function(q){return{id:'ai-new',q:q,order:U.shuffle([0,1,2,3])}});renderQs()
+  }).catch(function(x){m.textContent={rate:'الحد المجاني خلص دلوقتي، جرّب بعد شوية.',auth:'مش مسموح. سجّل دخول من لوحتي.',login:'سجّل دخول الأول من لوحتي.'}[x.message]||'ما قدرتش أولّد أسئلة ('+x.message+').'}).then(function(){b.disabled=false})};
+$('#mWeek').onclick=function(){setMode('week')};$('#mReview').onclick=function(){setMode('review')};
+picker();build();$('#dueN').textContent=Q.due().length;aiShow();KT.onChange(aiShow);(KT.ready||Promise.resolve()).then(function(){aiShow();picker();build()});
+</script>
+</body>
+</html>

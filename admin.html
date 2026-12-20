@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحتي | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pane{display:none}.pane.on{display:block}
+.previews{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.previews figure{margin:0;position:relative}.previews img{width:110px;height:80px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+.previews button{position:absolute;top:-8px;inset-inline-end:-8px;padding:0 7px;border-radius:50%}
+.items{display:grid;gap:10px;margin-top:16px}
+.it{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.it small{color:var(--soft);display:block}
+.note{border:2px dashed var(--yellow);border-radius:16px;padding:12px 16px;margin:14px 0;color:var(--soft)}
+</style>
+<style>
+.adminwrap{display:block}.side .sidehead{display:none}
+@media(min-width:900px){.adminwrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:96px;background:linear-gradient(170deg,rgba(26,64,114,.66),rgba(9,26,52,.75));border:1px solid #31d6c836;border-radius:22px;padding:16px 12px;box-shadow:0 14px 36px #0006}
+.side .sidehead{display:block;font:800 17px "Baloo Bhaijaan 2",sans-serif;padding:2px 12px 10px;border-bottom:1px solid #31d6c833;margin-bottom:10px}
+.side .tabs{flex-direction:column;gap:6px;margin:0}.side .chip{width:100%;text-align:start;border-radius:14px;border-color:transparent;background:transparent}
+.side .chip[aria-pressed=true]{background:linear-gradient(135deg,#31d6c8,#2b7bff);color:#04182e;box-shadow:0 0 20px #31d6c855}}
+</style></head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>لوحتي</h1><p>من هنا بتضيف مشاريعك بالصور والكود، وإنجازات من برّه الخطة، وبتاخد نسخة احتياطية من كل حاجة.</p></header>
+<div class="note" id="note"></div>
+<section class="panel" id="login" hidden>
+ <h3>دخول صاحب الموقع</h3><p class="small">الزوار بيشوفوا الموقع للعرض بس. الإضافة والتعديل بتحتاج تسجيل دخول.</p>
+ <form id="fl" novalidate style="max-width:420px">
+  <label class="l" for="lem">الإيميل</label><input class="f" id="lem" type="email" dir="ltr" autocomplete="username">
+  <label class="l" for="lpw">الباسورد</label><input class="f" id="lpw" type="password" dir="ltr" autocomplete="current-password">
+  <div class="actions"><button type="submit" class="btn main" id="lgo">دخول</button></div>
+ </form>
+</section>
+<div class="adminwrap"><aside class="side"><div class="sidehead">لوحة الإدارة</div><div class="tabs" id="tabs" role="tablist">
+ <button class="chip" type="button" role="tab" data-t="proj" aria-pressed="true">إضافة مشروع</button>
+ <button class="chip" type="button" role="tab" data-t="ach" aria-pressed="false">إضافة إنجاز</button>
+ <button class="chip" type="button" role="tab" data-t="nt" aria-pressed="false">ملاحظة جديدة</button>
+ <button class="chip" type="button" role="tab" data-t="bk" aria-pressed="false">نسخة احتياطية</button>
+ <button class="chip" type="button" role="tab" data-t="st" aria-pressed="false" id="tabSt">حالة الربط</button>
+</div></aside><main class="adminmain">
+
+<section class="pane panel on" id="proj">
+ <form id="fp" novalidate>
+  <div class="row"><div><label class="l" for="pta">اسم المشروع بالعربي</label><input class="f" id="pta"></div><div><label class="l" for="pte">Project title (English)</label><input class="f" id="pte" dir="ltr"></div></div>
+  <div class="row"><div><label class="l" for="pda">وصف المشروع بالعربي</label><textarea class="f" id="pda" rows="3"></textarea></div><div><label class="l" for="pde">Description (English)</label><textarea class="f" id="pde" rows="3" dir="ltr"></textarea></div></div>
+  <div class="row"><div><label class="l" for="ptg">التقنيات (مفصولة بفاصلة)</label><input class="f" id="ptg" dir="ltr" placeholder="Packet Tracer, VLANs, OSPF"></div><div><label class="l" for="plk">لينك المشروع أو GitHub (اختياري)</label><input class="f" id="plk" type="url" dir="ltr" placeholder="https://"></div></div>
+  <label class="l" for="pcd">كود أو إعدادات تعرضها (اختياري)</label><textarea class="f" id="pcd" rows="5" dir="ltr" spellcheck="false" placeholder="interface Gi0/1&#10; switchport mode trunk"></textarea>
+  <label class="l" for="pim">صور (لحد 3)</label><input id="pim" type="file" accept="image/*" multiple>
+  <div class="previews" id="prev"></div>
+  <div class="actions"><button type="submit" class="btn main">نشر المشروع</button></div>
+ </form>
+ <h3 style="margin-top:26px">مشاريعك</h3><div class="items" id="plist"></div>
+</section>
+
+<section class="pane panel" id="ach">
+ <form id="fa" novalidate>
+  <div class="row"><div><label class="l" for="ata">عنوان الإنجاز بالعربي</label><input class="f" id="ata"></div><div><label class="l" for="ate">Title (English)</label><input class="f" id="ate" dir="ltr"></div></div>
+  <div class="row"><div><label class="l" for="aty">النوع</label><select class="f" id="aty"><option value="watch">كورس أو مشاهدة</option><option value="lab">لاب</option><option value="practice" selected>تطبيق</option><option value="project">مشروع</option><option value="quiz">اختبار أو شهادة</option></select></div><div><label class="l" for="adt">تاريخ الإنجاز</label><input class="f" id="adt" type="date"></div></div>
+  <div class="row"><div><label class="l" for="asn">المصدر (اسم الكورس أو الموقع)</label><input class="f" id="asn" dir="auto"></div><div><label class="l" for="asu">لينك المصدر (اختياري)</label><input class="f" id="asu" type="url" dir="ltr" placeholder="https://"></div></div>
+  <div class="row"><div><label class="l" for="ask">المهارات (مفصولة بفاصلة)</label><input class="f" id="ask" dir="ltr" placeholder="OSPF, Packet Tracer"></div><div><label class="l" for="apr">لينك إثبات (شهادة أو GitHub، اختياري)</label><input class="f" id="apr" type="url" dir="ltr" placeholder="https://"></div></div>
+  <label class="l" for="ano">ملاحظة بكلامك</label><textarea class="f" id="ano" rows="3"></textarea>
+  <div class="actions"><button type="submit" class="btn main">إضافة الإنجاز</button></div>
+ </form>
+ <h3 style="margin-top:26px">إنجازات أضفتها (من هنا ومن التمارين)</h3><div class="items" id="alist"></div>
+</section>
+
+<section class="pane panel" id="nt">
+ <form id="fn" novalidate>
+  <label class="l" for="nti">العنوان</label><input class="f" id="nti" maxlength="120">
+  <label class="l" for="nbd">الملاحظة (بكلامك)</label><textarea class="f" id="nbd" rows="7" maxlength="4000"></textarea>
+  <label class="l" for="ntg">وسوم (مفصولة بفاصلة)</label><input class="f" id="ntg" dir="ltr" placeholder="Printer, Windows">
+  <div class="actions"><button type="submit" class="btn main">نشر الملاحظة</button><button type="button" id="npol">حسّن الصياغة بالـ AI</button></div>
+  <p class="small" id="npm" role="status"></p>
+ </form>
+ <h3 style="margin-top:26px">ملاحظاتك</h3><div class="items" id="nlist"></div>
+</section>
+
+<section class="pane panel" id="bk">
+ <p>خد نسخة من كل حاجة: التقدم والإنجازات والمشاريع ونتائج الكويزات. استرجعها على أي جهاز.</p>
+ <div class="actions"><button type="button" class="btn main" id="exp">نزّل نسخة احتياطية</button><button type="button" id="imp">استرجاع من ملف</button><input id="file" type="file" accept="application/json" hidden><button type="button" class="danger" id="wipe">مسح كل البيانات من الجهاز ده</button></div>
+</section>
+<section class="pane panel" id="st">
+ <p id="stTxt"></p>
+ <div class="actions"><button type="button" class="btn main" id="aiTest">اختبر الـ AI</button></div>
+ <p id="aiRes" class="small" role="status"></p>
+ <h3 style="margin-top:22px">زيارات آخر 14 يوم</h3><p class="small">عدّاد بسيط: بيزيد 1 لكل صفحة مرة في الجلسة، من غير كوكيز ولا IP ولا أي بيانات عن الزائر.</p><div id="hits" class="small"></div>
+</section>
+</main></div></div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui,$=U.$,$$=U.$$;U.nav('admin.html');U.bar();
+var images=[];
+function okUrl(s){return!s||/^https:\/\//i.test(s)||/^http:\/\//i.test(s)}
+$$('.tabs .chip').forEach(function(b){b.onclick=function(){$$('.tabs .chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.pane').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})}});
+$('#adt').value=KT.today();
+/* images: downscale to keep storage small */
+function shrink(file){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){var m=900,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+function previews(){$('#prev').innerHTML='';images.forEach(function(src,i){var f=document.createElement('figure'),im=document.createElement('img'),b=document.createElement('button');im.src=src;im.alt='';b.type='button';b.textContent='×';b.setAttribute('aria-label','إزالة الصورة');b.onclick=function(){images.splice(i,1);previews()};f.append(im,b);$('#prev').append(f)})}
+$('#pim').onchange=function(e){var files=Array.prototype.slice.call(e.target.files).slice(0,3-images.length);
+  Promise.all(files.map(shrink)).then(function(a){images=images.concat(a).slice(0,3);previews()}).catch(function(){U.toast('الصورة دي ما قدرتش أقرأها')});e.target.value=''};
+$('#fp').onsubmit=function(e){e.preventDefault();
+  var ta=$('#pta').value.trim(),te=$('#pte').value.trim();if(!ta&&!te){U.toast('اكتب اسم المشروع');$('#pta').focus();return}
+  var lk=$('#plk').value.trim();if(!okUrl(lk)){U.toast('اللينك لازم يبدأ بـ https://');return}
+  var ok=KT.projects.add({title:{ar:ta||te,en:te||ta},desc:{ar:$('#pda').value.trim()||$('#pde').value.trim(),en:$('#pde').value.trim()||$('#pda').value.trim()},tags:$('#ptg').value.split(',').map(function(x){return x.trim()}).filter(Boolean),link:lk,code:$('#pcd').value,images:images,date:KT.today()});
+  if(!ok){U.toast('المساحة المحلية امتلت. قلّل الصور أو احذف مشروع.');return}
+  $('#fp').reset();images=[];previews();U.toast('اتنشر في البورتفوليو ✓')};
+$('#fa').onsubmit=function(e){e.preventDefault();
+  var ta=$('#ata').value.trim(),te=$('#ate').value.trim();if(!ta&&!te){U.toast('اكتب عنوان الإنجاز');$('#ata').focus();return}
+  var su=$('#asu').value.trim(),pr=$('#apr').value.trim();if(!okUrl(su)||!okUrl(pr)){U.toast('اللينكات لازم تبدأ بـ https://');return}
+  var d=$('#adt').value||KT.today();
+  var ok=KT.custom.put('m-'+Date.now(),{title:{ar:ta||te,en:te||ta},type:$('#aty').value,source:{name:$('#asn').value.trim()||'—',url:su||null},skills:$('#ask').value.split(',').map(function(x){return x.trim()}).filter(Boolean),date:d,startedAt:d,note:$('#ano').value.trim(),proof:pr});
+  if(!ok){U.toast('المساحة المحلية امتلت');return}
+  $('#fa').reset();$('#adt').value=KT.today();U.toast('اتضاف في إنجازاتك ✓')};
+function lists(){
+  var P=KT.projects.list();$('#plist').innerHTML=P.length?'':'<p class="small">لسه ما أضفتش مشاريع.</p>';
+  P.forEach(function(p){var d=document.createElement('div');d.className='it';var t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=p.title.ar;t.lastChild.textContent=KT.fmtDate(p.date,'ar')+' · '+(p.images||[]).length+' صور';var b=document.createElement('button');b.type='button';b.className='danger';b.textContent='حذف';b.onclick=function(){if(confirm('تحذف المشروع ده؟'))KT.projects.remove(p.id)};d.append(t,b);$('#plist').append(d)});
+  var C=KT.custom.all(),ids=Object.keys(C).sort().reverse();$('#alist').innerHTML=ids.length?'':'<p class="small">لسه ما أضفتش إنجازات.</p>';
+  ids.forEach(function(id){var r=C[id],d=document.createElement('div');d.className='it';var t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=r.title.ar||r.title.en;t.lastChild.textContent=KT.fmtDate(r.date,'ar')+(r.source&&r.source.name?' · '+r.source.name:'');var b=document.createElement('button');b.type='button';b.className='danger';b.textContent='حذف';b.onclick=function(){if(confirm('تحذف الإنجاز ده؟'))KT.custom.remove(id)};d.append(t,b);$('#alist').append(d)})}
+$('#fn').onsubmit=function(e){e.preventDefault();var t=$('#nti').value.trim(),b=$('#nbd').value.trim();if(!t||!b){U.toast('اكتب العنوان والملاحظة');return}
+  if(KT.notes.add({title:t,body:b,tags:$('#ntg').value.split(',').map(function(x){return x.trim()}).filter(Boolean),date:KT.today()})){$('#fn').reset();U.toast('اتنشرت الملاحظة ✓')}else U.toast('ما اتنشرتش')};
+$('#npol').onclick=function(){var b=$('#nbd').value.trim();if(b.length<20){U.toast('اكتب الملاحظة الأول');return}if(!KT.remote||!KT.auth.isOwner()){U.toast('الـ AI محتاج ربط Supabase وتسجيل دخول');return}
+  var m=$('#npm'),btn=$('#npol');btn.disabled=true;m.textContent='بيحسّن الصياغة...';
+  KT.ai.call({mode:'polish',text:b}).then(function(j){if(!j.text)throw new Error('empty');$('#nbd').value=j.text;m.textContent='اتحسّنت. راجعها قبل النشر.'}).catch(function(x){m.textContent=x.message==='rate'?'الحد المجاني خلص دلوقتي.':'ما قدرتش أحسّن ('+x.message+')'}).then(function(){btn.disabled=false})};
+function nlists(){var L=KT.notes.list();$('#nlist').innerHTML=L.length?'':'<p class="small">لسه ما كتبتش ملاحظات.</p>';
+  L.forEach(function(n){var d=document.createElement('div');d.className='it';var t=document.createElement('div');t.innerHTML='<b></b><small></small>';t.firstChild.textContent=n.title;t.lastChild.textContent=KT.fmtDate(n.date,'ar');var b=document.createElement('button');b.type='button';b.className='danger';b.textContent='حذف';b.onclick=function(){if(confirm('تحذف الملاحظة دي؟'))KT.notes.remove(n.id)};d.append(t,b);$('#nlist').append(d)})}
+KT.onChange(nlists);nlists();
+KT.onChange(lists);lists();
+function gate(){var need=KT.remote&&!KT.auth.isOwner();$('#login').hidden=!need;$('#tabs').style.display=need?'none':'';
+  $$('.pane').forEach(function(p){if(need)p.style.display='none';else p.style.display=''});
+  $('#tabSt').style.display=KT.remote?'':'none';
+  $('#note').textContent=!KT.remote?'الموقع شغّال محلياً دلوقتي: اللي بتضيفه محفوظ على الجهاز ده بس. لما تربط Supabase (ملف config.js) هيظهر للزوار.':
+    need?'سجّل دخول عشان تضيف وتعدّل.':'إنت داخل بحساب '+KT.auth.email()+'. كل اللي بتضيفه بيتحفظ على السيرفر ويظهر للزوار.';
+  var t={loading:'بيتّصل بالسيرفر...',ready:'متصل بقاعدة البيانات ✓',saving:'بيحفظ...',saved:'آخر تغيير اتحفظ ✓',error:'في مشكلة في الحفظ',offline:'مش قادر يوصل للسيرفر. راجع الرابط والمفتاح في config.js','local':'وضع محلي'};
+  $('#stTxt').textContent=(t[KT.sync.state]||KT.sync.state)+(KT.remote?' · الحساب: '+(KT.auth.email()||'زائر'):'')}
+function hits(){if(!KT.remote||!KT.auth.isOwner())return;KT.hits.list().then(function(rows){var lim=KT.addDays(KT.today(),-13),tot={},days={};rows.forEach(function(r){if(r.day<lim)return;tot[r.page]=(tot[r.page]||0)+r.n;days[r.day]=(days[r.day]||0)+r.n});
+  var all=Object.keys(days).reduce(function(a,k){return a+days[k]},0);$('#hits').textContent=rows.length?('الإجمالي: '+all+' · '+Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}).map(function(k){return k+': '+tot[k]}).join(' · ')):'لسه مفيش زيارات متسجّلة.'})}
+KT.onChange(gate);gate();(KT.ready||Promise.resolve()).then(hits);$('#tabSt').addEventListener('click',hits);(KT.ready||Promise.resolve()).then(gate);
+$('#fl').onsubmit=function(e){e.preventDefault();var em=$('#lem').value.trim(),pw=$('#lpw').value;if(!em||!pw){U.toast('اكتب الإيميل والباسورد');return}
+  $('#lgo').disabled=true;KT.auth.login(em,pw).then(function(){$('#lpw').value='';U.toast('أهلاً يا كريم ✓');gate()}).catch(function(){U.toast('الإيميل أو الباسورد غلط، أو الإعدادات ناقصة')}).then(function(){$('#lgo').disabled=false})};
+$('#aiTest').onclick=function(){var r=$('#aiRes');r.textContent='بيجرّب...';KT.ai.call({mode:'ping'}).then(function(j){r.textContent='الـ AI شغّال ✓ (الموديل: '+j.model+')'}).catch(function(x){r.textContent={rate:'الحد المجاني خلص دلوقتي، جرّب بعد شوية.',auth:'مش مسموح: راجع OWNER_EMAIL في Secrets.',login:'سجّل دخول الأول.'}[x.message]||('مشكلة: '+x.message+'. راجع إن الدالة ai اتنشرت وإن GEMINI_API_KEY متحط.')})};
+$('#exp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([KT.backup.exportJSON()],{type:'application/json'}));a.download='kareem-portfolio-backup.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+$('#imp').onclick=function(){$('#file').click()};
+$('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{KT.backup.importJSON(rd.result);U.toast('اتسترجعت البيانات')}catch(x){U.toast('الملف مش نسخة احتياطية صالحة')}};rd.readAsText(f);e.target.value=''};
+$('#wipe').onclick=function(){if(confirm('هيتمسح كل التقدم والإنجازات والمشاريع من الجهاز ده. متأكد؟ خد نسخة احتياطية الأول.'))KT.backup.wipe()};
+</script>
+</body>
+</html>

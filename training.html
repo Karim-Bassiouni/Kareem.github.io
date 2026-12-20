@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة التدريب | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.top{padding:26px 0 10px}
+.top h1{font-size:clamp(32px,5vw,52px)}
+.top p{color:var(--soft);max-width:60ch}
+.summary{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:22px 0}
+.panel{background:var(--bg2);border:2px solid var(--line);border-radius:24px;padding:20px 22px}
+.pct{font:800 clamp(44px,7vw,68px)/1 "Baloo Bhaijaan 2",sans-serif;color:var(--cyan)}
+.track{position:relative;height:14px;border-radius:14px;background:var(--bg);border:2px solid var(--line);overflow:hidden;margin:12px 0 8px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:14px;transition:width .6s cubic-bezier(.2,1.2,.4,1);position:relative}
+.fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff3 0 10px,transparent 10px 20px);animation:slide 1s linear infinite}
+.next h3{font-size:19px;margin-bottom:6px}
+.next a{font-weight:600}
+.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.st{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;text-align:center;opacity:.6;transition:.4s}
+.st.on{opacity:1;border:2px solid var(--yellow);background:var(--bg);transform:rotate(-1.5deg)}
+.st b{display:block;font-size:26px}
+.st small{color:var(--soft)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:26px 0 12px}
+.tools .sp{margin-inline-start:auto;display:flex;gap:8px}
+.chip[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:var(--on)}
+details.week{background:var(--bg2);border:2px solid var(--line);border-radius:22px;margin:12px 0;overflow:hidden}
+details.week[open]{border-color:var(--cyan)}
+summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.wn{width:44px;height:44px;border-radius:14px;background:var(--cyan);color:var(--on);display:grid;place-items:center;font:800 20px "Baloo Bhaijaan 2",sans-serif}
+.wt b{font:600 19px "Baloo Bhaijaan 2",sans-serif;display:block}
+.wt small{color:var(--soft)}
+.wc{font-weight:600;white-space:nowrap}
+.wc .tagnow{display:inline-block;background:var(--yellow);color:#1c1600;border-radius:20px;padding:0 10px;font-size:12px;margin-inline-end:8px;animation:blinkled 1.6s infinite}
+.mini{height:6px;border-radius:6px;background:var(--bg);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--cyan);width:0;transition:width .5s}
+.wbody{padding:0 20px 18px;border-top:1px dashed var(--line)}
+.goal{color:var(--soft);margin:12px 0}
+ul.tasks{list-style:none;margin:0;padding:0}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.state{width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;line-height:30px;display:grid;place-items:center;background:var(--bg);margin-top:2px}
+.s-doing .state{border-color:var(--yellow);color:var(--yellow)}
+.s-done .state{background:var(--cyan);border-color:var(--cyan);color:var(--on)}
+.s-done .ttl{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--cyan)}
+.ttl{display:block}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--soft);margin-top:2px}
+.badge{border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:12px;color:var(--ink)}
+.badge.lab{border-color:var(--cyan)}.badge.project{border-color:var(--yellow)}.badge.quiz{border-color:var(--coral)}
+.dates{color:var(--cyan);font-weight:600}
+.nb{padding:4px 10px;font-size:15px}
+.notebox{display:none;grid-column:2/4;gap:8px;margin-top:4px}
+.task.open .notebox{display:grid}
+.notebox textarea,.notebox input{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit}
+.notebox textarea{min-height:70px;resize:vertical}
+.notebox label{font-size:13px;color:var(--soft)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:4px;margin-top:12px;direction:ltr;overflow-x:auto;padding-bottom:4px}
+.heat i{border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+.heat i.l1{background:#31d6c855;border-color:#31d6c8}.heat i.l2{background:#31d6c8aa;border-color:#31d6c8}.heat i.l3{background:#ffc845;border-color:#ffc845}.heat i.l4{background:#ff6f61;border-color:#ff6f61}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--yellow);color:#1c1600;font-weight:600;padding:12px 22px;border-radius:30px;z-index:60;transition:transform .45s cubic-bezier(.2,1.5,.4,1);max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:55}
+@keyframes slide{to{background-position:28px 0}}
+@media(max-width:760px){.summary{grid-template-columns:minmax(0,1fr)}.stations{grid-template-columns:repeat(2,1fr)}summary{grid-template-columns:auto 1fr}.wc{grid-column:1/3}.task{grid-template-columns:auto 1fr}.nb{grid-column:2;justify-self:start}.notebox{grid-column:1/3}.tools .sp{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+
+<header class="top">
+  <h1>خطة التدريب</h1>
+  <p>كل مهمة بتعلّم عليها بتتسجل لوحدها كإنجاز: بمصدرها وتاريخ ما بدأتها وخلصتها، وبتظهر في البورتفوليو.</p>
+</header>
+
+<section class="summary">
+  <div class="panel">
+    <div class="pct" id="pct">0%</div>
+    <div class="track" role="progressbar" aria-label="إنجاز الخطة" aria-valuemin="0" aria-valuemax="100" id="pbar"><div class="fill" id="fill"></div></div>
+    <div id="count" class="small"></div>
+    <div class="stations" id="stations"></div>
+  </div>
+  <div class="panel next" id="next"></div>
+</section>
+
+<section class="panel" id="heatP" style="margin-bottom:6px">
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h2 style="font-size:20px">خريطة الالتزام</h2><span id="streak" style="font-weight:600;color:var(--cyan)"></span></div>
+  <div class="heat" id="heat" role="img" aria-label="خريطة نشاطك في آخر 17 أسبوع"></div>
+  <p class="small" style="margin:8px 0 0">كل مربع يوم. بيتلوّن لما تخلّص مهمة أو اختبار في اليوم ده.</p>
+</section>
+<div class="tools">
+  <button class="chip" data-f="all" aria-pressed="true" type="button">الكل</button>
+  <button class="chip" data-f="watch" aria-pressed="false" type="button">مشاهدة</button>
+  <button class="chip" data-f="lab" aria-pressed="false" type="button">لابات</button>
+  <button class="chip" data-f="practice" aria-pressed="false" type="button">تطبيق</button>
+  <button class="chip" data-f="project" aria-pressed="false" type="button">مشاريع</button>
+  <span class="sp">
+    <button id="exp" type="button">نسخة احتياطية</button>
+    <button id="imp" type="button">استرجاع</button>
+    <input id="file" type="file" accept="application/json" hidden>
+  </span>
+</div>
+<div id="weeks"></div>
+<p class="small" style="color:var(--soft);margin-top:26px">تقدّمك محفوظ على الجهاز ده. خد نسخة احتياطية من وقت لوقت لحد ما نربطه بقاعدة البيانات في الخطوة 3.</p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/curriculum.js"></script>
+<script src="config.js"></script><script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+document.documentElement.classList.add('js');
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function safe(f){try{return f()}catch(e){return null}}
+var th=safe(function(){return localStorage.getItem('pf_theme')});if(th)document.documentElement.dataset.theme=th;
+KT.ui.nav('training.html');
+var C=KT.curriculum,P=KT.progress,filter='all',openWeeks={};
+var TYPE={watch:'مشاهدة',lab:'لاب',practice:'تطبيق',project:'مشروع',quiz:'اختبار'};
+var ICON={todo:'',doing:'◐',done:'✓'};
+var NEXT={todo:'ابدأ المهمة',doing:'علّم إنها خلصت',done:'ارجع للمهام اللي لسه'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function currentWeek(){for(var i=0;i<C.weeks.length;i++){var w=C.weeks[i];if(w.tasks.some(function(t){return P.status(t.id)!=='done'}))return w.n}return 16}
+function dates(r){if(!r)return'';var s=[];if(r.startedAt)s.push('بدأت '+KT.fmtDate(r.startedAt,'ar'));if(r.completedAt)s.push('خلصت '+KT.fmtDate(r.completedAt,'ar'));return s.join(' · ')}
+function taskHTML(t){
+  var r=P.get(t.id),s=r?r.status:'todo';
+  var src=t.source&&t.source.url?'<a href="'+esc(t.source.url)+'" target="_blank" rel="noopener">'+esc(t.source.name)+'</a>':'<span>'+esc(t.source.name)+'</span>';
+  var ref=t.ref?'<a href="'+esc(t.ref.url)+'" target="_blank" rel="noopener">'+esc(t.ref.name)+'</a>':'';
+  return '<li class="task s-'+s+'" data-id="'+t.id+'" data-type="'+t.type+'">'+
+   '<button class="state" type="button" aria-label="'+esc(t.ar)+': '+NEXT[s]+'" title="'+NEXT[s]+'">'+ICON[s]+'</button>'+
+   '<div><span class="ttl">'+esc(t.ar)+'</span><div class="meta"><span class="badge '+t.type+'">'+TYPE[t.type]+'</span>'+src+ref+(t.pending?'<span>هيتربط بالكويزات في الخطوة 4</span>':'')+'<span class="dates">'+dates(r)+'</span></div></div>'+
+   '<button class="nb" type="button" aria-label="ملاحظاتي على المهمة" title="ملاحظاتي">📝</button>'+
+   '<div class="notebox"><label>ملاحظاتك (اكتب اللي اتعلمته بكلامك)</label><textarea></textarea><label>لينك يثبت شغلك (اختياري): GitHub أو Google Drive</label><input type="url" dir="ltr" placeholder="https://"><button type="button" class="save">حفظ</button></div></li>'}
+function render(){
+  heat();var st=KT.stats(),cur=currentWeek();
+  $('#pct').textContent=st.pct+'%';$('#fill').style.width=st.pct+'%';$('#pbar').setAttribute('aria-valuenow',st.pct);
+  $('#count').textContent='خلّصت '+st.done+' من '+st.total+' مهمة'+(st.doing?'، و'+st.doing+' شغّال عليهم':'');
+  $('#stations').innerHTML=C.rewards.map(function(m){var on=st.pct>=m.at;return '<div class="st'+(on?' on':'')+'"><b>'+(on?m.emoji:'🔒')+'</b>'+esc(m.ar)+'<br><small>'+(on?esc(m.tAr):'عند '+m.at+'%')+'</small></div>'}).join('');
+  var nx=null;C.weeks.some(function(w){return w.tasks.some(function(t){if(P.status(t.id)!=='done'){nx={t:t,w:w};return true}})});
+  $('#next').innerHTML=nx?'<h3>المهمة الجاية</h3><p>الأسبوع '+nx.w.n+': '+esc(nx.w.ar)+'</p><p><b>'+esc(nx.t.ar)+'</b></p>'+(nx.t.source.url?'<a href="'+esc(nx.t.source.url)+'" target="_blank" rel="noopener">افتح '+esc(nx.t.source.name)+'</a>':'')+(nx.t.ref?'<p><a href="'+esc(nx.t.ref.url)+'" target="_blank" rel="noopener">'+esc(nx.t.ref.name)+'</a></p>':''):'<h3>خلّصت الخطة كلها 🏆</h3><p>راجع الـ CV والبورتفوليو.</p>';
+  $('#weeks').innerHTML=C.weeks.map(function(w){
+    var d=st.perWeek[w.n],isOpen=openWeeks[w.n]!==undefined?openWeeks[w.n]:w.n===cur;
+    var list=w.tasks.filter(function(t){return filter==='all'||t.type===filter});
+    return '<details class="week" data-n="'+w.n+'"'+(isOpen?' open':'')+'><summary><span class="wn">'+w.n+'</span><span class="wt"><b>'+esc(w.ar)+'</b><small>'+esc(w.en)+'</small><div class="mini"><i style="width:'+Math.round(d.done/d.total*100)+'%"></i></div></span><span class="wc">'+(w.n===cur?'<span class="tagnow">الحالي</span>':'')+d.done+' / '+d.total+'</span></summary><div class="wbody"><p class="goal">'+esc(w.goalAr)+'</p><ul class="tasks">'+(list.length?list.map(taskHTML).join(''):'<li class="goal">مفيش مهام من النوع ده في الأسبوع ده.</li>')+'</ul></div></details>'}).join('');
+}
+function heat(){
+  var m=KT.activity(),box=$('#heat'),t=KT.today(),n=17*7,html='';
+  for(var i=n-1;i>=0;i--){var d=KT.addDays(t,-i),c=m[d]||0,l=c===0?0:c<2?1:c<4?2:c<7?3:4;html+='<i class="l'+l+'" title="'+d+': '+c+'"></i>'}
+  box.innerHTML=html;var s=KT.streak();$('#streak').textContent=s?'🔥 '+s+' يوم ورا بعض':'ابدأ سلسلة جديدة النهارده';
+}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show')},3200)}
+function burst(x,y){
+  if(calm)return;var c=$('#burst'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var cols=['#31d6c8','#ffc845','#ff6f61','#ffffff'],ps=Array.from({length:46},function(){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*4,c:cols[Math.random()*4|0],l:1}});
+  (function f(){g.clearRect(0,0,c.width,c.height);var alive=0;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.l-=.016;if(p.l>0){alive++;g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*1.6)}});if(alive)requestAnimationFrame(f);else g.clearRect(0,0,c.width,c.height)})();
+}
+function seenLevel(){return +(safe(function(){return localStorage.getItem('kt_reward_seen')})||0)}
+function checkRewards(x,y){
+  var st=KT.stats(),seen=seenLevel(),hit=C.rewards.filter(function(m){return seen<m.at&&st.pct>=m.at}).pop();
+  if(st.pct>seen)safe(function(){localStorage.setItem('kt_reward_seen',st.pct)});
+  return hit}
+document.addEventListener('click',function(e){
+  var li=e.target.closest&&e.target.closest('.task');
+  if(e.target.closest('.chip')){var b=e.target.closest('.chip');filter=b.dataset.f;$$('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b)});$$('details.week').forEach(function(d){openWeeks[d.dataset.n]=d.open});render();return}
+  if(!li)return;var id=li.dataset.id;
+  if(e.target.closest('.state')){
+    var cur=P.status(id),nxt=cur==='todo'?'doing':cur==='doing'?'done':'todo';
+    $$('details.week').forEach(function(d){openWeeks[d.dataset.n]=d.open});
+    var rect=e.target.closest('.state').getBoundingClientRect();
+    P.set(id,nxt);
+    if(nxt==='done'){burst(rect.left+rect.width/2,rect.top+rect.height/2);var m=checkRewards();
+      toast(m?m.emoji+' '+m.ar+': '+m.tAr:'اتسجل في إنجازاتك ✓')}
+    else if(nxt==='doing')toast('اتسجل تاريخ البداية 👍');
+    return}
+  if(e.target.closest('.nb')){var open=!li.classList.contains('open');li.classList.toggle('open',open);
+    if(open){var r=P.get(id)||{};li.querySelector('textarea').value=r.note||'';li.querySelector('input').value=r.proof||'';li.querySelector('textarea').focus()}return}
+  if(e.target.closest('.save')){var r2=P.get(id);var ta=li.querySelector('textarea').value.trim(),pr=li.querySelector('input').value.trim();
+    if(pr&&!/^https?:\/\//i.test(pr)){toast('اللينك لازم يبدأ بـ https://');return}
+    $$('details.week').forEach(function(d){openWeeks[d.dataset.n]=d.open});
+    P.set(id,r2?r2.status:'doing',{note:ta,proof:pr});toast('اتحفظت الملاحظة')}
+});
+$('#exp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([P.exportJSON()],{type:'application/json'}));a.download='kareem-training-progress.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)};
+$('#imp').onclick=function(){$('#file').click()};
+$('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{P.importJSON(rd.result);toast('اتسترجع التقدم')}catch(x){toast('الملف مش نسخة احتياطية صالحة')}};rd.readAsText(f);e.target.value=''};
+P.onChange(function(){$$('details.week').forEach(function(d){openWeeks[d.dataset.n]=d.open});render()});
+addEventListener('scroll',function(){var h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عالمي | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+#room{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(#0d2a52,#0a1d3d 62%,#16253f 62%,#101c33)}
+#room svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.ctl button{font-size:15px}
+.hint{color:var(--soft);font-size:14px;max-width:60ch}
+.pagehead p{max-width:470px}.pn{max-width:470px;position:relative;z-index:2;display:inline-block;background:#0b2242cc;backdrop-filter:blur(8px);border:1px solid #31d6c855;border-radius:22px;padding:14px 20px;margin-top:6px}
+body{padding-bottom:0!important}
+</style>
+</head>
+<body data-nocrew="1">
+<div id="room" aria-hidden="true"></div>
+<div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>عالمي</h1><p>غرفتي الافتراضية: أنا ولينا وزياد وعمر والتنين ونجم، بنعيش هنا ونتفاعل. اسحب أي شخصية بالماوس أو بإصبعك وحطها فين تحب.</p></header>
+<div class="pn">
+<div class="ctl" role="group" aria-label="تحكم">
+<button data-s="sleep">😴 نوم</button><button data-s="tea">☕ شاي</button><button data-s="eat">🍳 فطار</button><button data-s="work">💻 شغل</button><button data-s="dance">💃 رقص</button><button data-s="play">⚽ كورة</button><button id="calln">📣 نادي الشلة</button>
+</div>
+<p class="hint">الأوضاع اللي بتتحرك فيها الشخصيات بتشتغل لوحدها كمان. اضغط على أي شخصية تتكلم، واضغط مرتين على كريم تفتح الشات.</p>
+</div>
+</div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui;U.nav('world.html');U.bar();
+/* the room: a wall, a window onto a starry night, shelves, desk + computer, plants, and a network cable that carries data packets */
+(function(){
+  var s='<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd7ff" stop-opacity=".25"/><stop offset="1" stop-color="#7fd7ff" stop-opacity="0"/></linearGradient><filter id="gw"><feGaussianBlur stdDeviation="3"/></filter></defs>'+
+  /* window */
+  '<g transform="translate(110,150)"><rect width="330" height="300" rx="16" fill="#071428" stroke="#35557f" stroke-width="10"/>'+
+  [[40,50],[120,90],[200,40],[270,110],[80,170],[230,200],[150,240],[290,250]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="'+(2+i*.4)+'s" repeatCount="indefinite"/></circle>'}).join('')+
+  '<circle cx="262" cy="70" r="28" fill="#fff3c4"/><circle cx="276" cy="62" r="26" fill="#071428"/><path d="M165,0V300M0,150H330" stroke="#35557f" stroke-width="7"/></g>'+
+  /* shelves with books */
+  '<g transform="translate(450,150)"><rect y="120" width="420" height="14" rx="4" fill="#7a4a2b"/><rect y="270" width="420" height="14" rx="4" fill="#7a4a2b"/>'+
+  [[10,60,'#31d6c8'],[44,76,'#ffc845'],[78,56,'#ff6f61'],[112,70,'#8e6bd6'],[146,62,'#2fa56a'],[260,66,'#ffc845'],[294,76,'#31d6c8'],[328,58,'#ff6f61']].map(function(b){return '<rect x="'+b[0]+'" y="'+(120-b[1])+'" width="28" height="'+b[1]+'" rx="3" fill="'+b[2]+'"/>'}).join('')+
+  '<g transform="translate(190,60)"><rect width="46" height="60" rx="6" fill="#16253f" stroke="#31d6c8" stroke-width="3"/><circle cx="23" cy="30" r="9" fill="#31d6c8"/></g>'+
+  '<g transform="translate(30,170)"><rect width="140" height="100" rx="8" fill="#13243f" stroke="#35557f" stroke-width="3"/><path d="M12,76 L40,50 L66,66 L100,28 L128,52" stroke="#31d6c8" stroke-width="4" fill="none"/></g>'+
+  '<g transform="translate(260,200)"><rect width="130" height="70" rx="8" fill="#13243f" stroke="#35557f" stroke-width="3"/><circle cx="30" cy="35" r="8" fill="#6bff9a"/><circle cx="58" cy="35" r="8" fill="#ffc845"/><rect x="82" y="22" width="34" height="26" rx="4" fill="#31d6c8"/></g></g>'+
+  /* desk + computer */
+  '<g transform="translate(560,470)"><rect x="0" y="130" width="420" height="16" rx="6" fill="#8d5a34"/><rect x="20" y="146" width="14" height="150" fill="#6b3f24"/><rect x="386" y="146" width="14" height="150" fill="#6b3f24"/>'+
+  '<rect x="90" y="20" width="240" height="110" rx="10" fill="#0a1830" stroke="#31d6c8" stroke-width="5"/><rect x="100" y="30" width="220" height="90" rx="4" fill="#0c3a56"/>'+
+  '<path d="M112,100 L150,70 L184,84 L222,52 L260,76 L304,46" stroke="#6bff9a" stroke-width="4" fill="none"/><rect x="190" y="130" width="40" height="12" fill="#35557f"/></g>'+
+  /* network: PC -> router -> server, with data packets flowing along the cable */
+  '<path id="cab" d="M770,610 C770,700 520,700 420,640 C300,580 230,640 150,640" fill="none" stroke="#31d6c8" stroke-opacity=".5" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+  '<path id="cab2" d="M770,610 C830,720 1100,720 1180,650 C1240,600 1330,640 1420,640" fill="none" stroke="#ffc845" stroke-opacity=".5" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+  [0,1.1,2.2].map(function(d){return '<circle r="7" fill="#31d6c8" filter="url(#gw)"><animateMotion dur="3.3s" begin="'+d+'s" repeatCount="indefinite" path="M770,610 C770,700 520,700 420,640 C300,580 230,640 150,640"/></circle>'}).join('')+
+  [0,1.4,2.8].map(function(d){return '<circle r="7" fill="#ffc845" filter="url(#gw)"><animateMotion dur="4.2s" begin="'+d+'s" repeatCount="indefinite" path="M770,610 C830,720 1100,720 1180,650 C1240,600 1330,640 1420,640"/></circle>'}).join('')+
+  '<g transform="translate(60,600)"><rect width="100" height="70" rx="12" fill="#13243f" stroke="#31d6c8" stroke-width="4"/><text x="50" y="44" text-anchor="middle" font-size="22" fill="#31d6c8" font-family="Tahoma">Router</text></g>'+
+  '<g transform="translate(1410,560)"><rect width="110" height="120" rx="10" fill="#13243f" stroke="#ffc845" stroke-width="4"/><rect x="14" y="16" width="82" height="16" rx="4" fill="#243a5f"/><rect x="14" y="44" width="82" height="16" rx="4" fill="#243a5f"/><rect x="14" y="72" width="82" height="16" rx="4" fill="#243a5f"/><circle cx="86" cy="24" r="4" fill="#6bff9a"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="86" cy="52" r="4" fill="#ffc845"><animate attributeName="opacity" values="1;.2;1" dur="1.7s" repeatCount="indefinite"/></circle></g>'+
+  /* plants + rug */
+  '<g transform="translate(470,690)"><rect x="12" y="40" width="40" height="42" rx="6" fill="#b8693d"/><path d="M32,40 C10,10 6,0 8,-20 C24,0 30,10 32,40Z M32,40 C50,6 60,-6 64,-28 C46,-2 36,12 32,40Z M32,40 C32,10 34,-12 40,-34 C42,-8 38,14 32,40Z" fill="#2fa56a"/></g>'+
+  '<g transform="translate(1240,690)"><rect x="12" y="40" width="40" height="42" rx="6" fill="#7a4a8a"/><path d="M32,40 C10,10 6,0 8,-20 C24,0 30,10 32,40Z M32,40 C50,6 60,-6 64,-28 C46,-2 36,12 32,40Z" fill="#6bff9a"/></g>'+
+  '<ellipse cx="800" cy="860" rx="360" ry="22" fill="#8e6bd6" opacity=".28"/></svg>';
+  document.getElementById('room').innerHTML=s})();
+document.querySelectorAll('.ctl button[data-s]').forEach(function(b){b.onclick=function(){if(KT.world.busy){KT.toast&&0;return}KT.world.scene(b.dataset.s)}});
+document.getElementById('calln').onclick=function(){KT.cast.crew().forEach(function(a,i){setTimeout(function(){KT.cast.walk(a,KT.world.pos()+(i-1)*KT.cast.crew()[0].H*.62,true).then(function(){KT.cast.hop(a);KT.cast.say(a,KT.cast.rnd(KT.cast.LINES[a.kind]),2400)})},i*250)})};
+</script>
+<script>/* the crew lives here too */ KT.cast&&KT.cast.boot&&KT.cast.boot();</script>
+</body>
+</html>

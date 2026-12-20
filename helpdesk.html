@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمارين Help Desk | Kareem.IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:18px 0}
+.sc{text-align:start;border-radius:20px;padding:14px 16px;line-height:1.6}
+.sc b{display:block;font-size:17px}.sc small{color:var(--soft);font-weight:400;display:block}
+.sc.pass{border-color:var(--cyan)}
+.ticket{background:var(--bg2);border:2px dashed var(--yellow);border-radius:20px;padding:16px 20px;margin:18px 0}
+.ticket small{color:var(--yellow);font-weight:600}
+.step{background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:16px 20px;margin:12px 0}
+.step h3{font-size:18px;margin-bottom:8px}
+.step label{display:flex;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.step label:hover{border-color:var(--line)}
+.step input{accent-color:var(--cyan);margin-top:6px}
+.step label.p3{background:#31d6c833;border-color:var(--cyan)}
+.step label.p1{background:#ffc84533;border-color:var(--yellow)}
+.step label.p0{background:#ff6f6133;border-color:var(--coral)}
+.fb{display:none;margin-top:8px;color:var(--soft)}.step.done .fb{display:block}
+.result{margin:18px 0;padding:18px 22px;border-radius:22px;border:2px solid var(--yellow);display:none}
+.result.show{display:block}.result b{font:800 40px "Baloo Bhaijaan 2",sans-serif;color:var(--yellow)}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+<nav id="nav"></nav>
+<header class="pagehead"><h1>تمارين Help Desk</h1>
+<p>تذكرة من مستخدم، وإنت بتختار خطوات التشخيص واحدة واحدة. بعد التصحيح بتاخد درجة من 10 وشرح لكل اختيار. لو جبت 7 أو أكتر، التمرين بيتسجل في إنجازاتك. السيناريوهات مكتوبة من عندي وما فيهاش أي بيانات شركة.</p></header>
+<section class="ticket" id="aiBox" hidden>
+ <small>تذكرة من الـ AI (صاحب الموقع بس)</small>
+ <h2 style="font-size:20px;margin:4px 0">اكتب حلك بكلامك والـ AI يصحّحه</h2>
+ <div class="actions"><button type="button" class="btn main" id="aiNew">هات تذكرة جديدة</button></div>
+ <div id="aiTicket" hidden>
+  <h3 id="aiTitle" style="margin:12px 0 4px"></h3><p id="aiStory"></p>
+  <label class="l" for="aiAns">إزاي هتتعامل معاها؟ اكتب خطواتك بالترتيب</label>
+  <textarea class="f" id="aiAns" rows="6" maxlength="3000" style="width:100%"></textarea>
+  <div class="actions"><button type="button" class="btn main" id="aiGrade">صحّحلي</button></div>
+ </div>
+ <p class="small" id="aiMsg" role="status"></p>
+ <div id="aiOut" hidden></div>
+</section>
+<div class="list" id="list"></div>
+<div id="play"></div>
+<div class="result" id="result" role="status"></div>
+</div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/helpdesk-data.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script>
+var U=KT.ui,$=U.$,$$=U.$$,S=KT.helpdesk,cur=null,orders=[],graded=false;
+U.nav('helpdesk.html');U.bar();
+function best(id){var c=KT.custom.all()['hd-'+id];return c?c.score:null}
+function list(){$('#list').innerHTML=S.map(function(s){var b=best(s.id);return'<button type="button" class="sc'+(b>=7?' pass':'')+'" data-id="'+s.id+'"><b>'+U.esc(s.ar)+'</b><small>'+U.esc(s.en)+'</small><small>'+(b!=null?'أحسن درجة: '+b+'/10':'لسه ما اتحلّش')+'</small></button>'}).join('')}
+function open(id){cur=S.filter(function(s){return s.id===id})[0];graded=false;$('#result').className='result';
+  orders=cur.steps.map(function(st){return U.shuffle(st.o.map(function(_,i){return i}))});
+  $('#play').innerHTML='<div class="ticket"><small>تذكرة جديدة</small><h2 style="font-size:22px;margin:4px 0">'+U.esc(cur.ar)+'</h2><p>'+U.esc(cur.ticket)+'</p></div>'+
+   cur.steps.map(function(st,i){return'<fieldset class="step" data-i="'+i+'" style="border:2px solid var(--line)"><legend class="small">خطوة '+(i+1)+' من '+cur.steps.length+'</legend><h3>'+U.esc(st.q)+'</h3>'+orders[i].map(function(oi){return'<label><input type="radio" name="s'+i+'" value="'+oi+'"><span dir="auto">'+U.esc(st.o[oi].t)+'</span></label>'}).join('')+'<div class="fb"></div></fieldset>'}).join('')+
+   '<div class="actions"><button class="btn main" type="button" id="grade">صحّح</button><button type="button" id="retry">ابدأ من الأول</button></div>';
+  $('#grade').onclick=grade;$('#retry').onclick=function(){open(cur.id)};
+  $('#play').scrollIntoView({behavior:U.calm?'auto':'smooth'})}
+function grade(){
+  if(graded)return;var pts=0,max=0,n=0;
+  cur.steps.forEach(function(st,i){if($('.step[data-i="'+i+'"] input:checked'))n++});
+  if(n<cur.steps.length){U.toast('اختار إجابة لكل الخطوات ('+n+' من '+cur.steps.length+')');return}
+  graded=true;$('#grade').disabled=true;
+  cur.steps.forEach(function(st,i){var f=$('.step[data-i="'+i+'"]'),sel=f.querySelector('input:checked'),o=st.o[+sel.value];pts+=o.p;max+=3;
+    f.classList.add('done');$$('label',f).forEach(function(l){var inp=l.querySelector('input');inp.disabled=true;var oo=st.o[+inp.value];if(inp===sel||oo.p===3)l.classList.add('p'+oo.p)});
+    var bestT=st.o.filter(function(x){return x.p===3})[0].t;f.querySelector('.fb').textContent=(o.p===3?'اختيار ممتاز. ':'اختيارك: '+o.f+' الأفضل كان: '+bestT+'. ')+(o.p===3?o.f:'')});
+  var score=Math.round(pts/max*10),pass=score>=7,r=$('#result'),extra='';
+  if(pass){var old=KT.custom.all()['hd-'+cur.id],keep=old&&old.score>score?old:null;
+    KT.custom.put('hd-'+cur.id,keep||{title:{ar:'سيناريو Help Desk: '+cur.ar,en:'Help Desk scenario: '+cur.en},type:'practice',source:{name:'Help Desk Practice',url:null},skills:cur.skills,date:KT.today(),score:score,note:'الدرجة: '+score+'/10'});
+    extra=' اتسجل في إنجازاتك.';var b=$('#grade').getBoundingClientRect();U.burst(b.left+b.width/2,b.top)}
+  else extra=' محتاج 7 على الأقل عشان يتسجل. راجع الشرح وجرّب تاني.';
+  r.className='result show';r.innerHTML='<b>'+score+' / 10</b><p>'+(pass?'شغل محترم.':'قربت.')+extra+'</p>';list();r.scrollIntoView({behavior:U.calm?'auto':'smooth',block:'center'})}
+$('#list').addEventListener('click',function(e){var b=e.target.closest('.sc');if(b)open(b.dataset.id)});
+list();
+var tk=null;
+function aiShow(){$('#aiBox').hidden=!(KT.remote&&KT.auth.isOwner())}
+function err(x){return{rate:'الحد المجاني خلص دلوقتي، جرّب بعد شوية.',auth:'مش مسموح. سجّل دخول من لوحتي.',login:'سجّل دخول الأول من لوحتي.'}[x.message]||('مشكلة في الـ AI ('+x.message+')')}
+$('#aiNew').onclick=function(){var b=$('#aiNew');b.disabled=true;$('#aiMsg').textContent='بيجهّز تذكرة...';$('#aiOut').hidden=true;
+  KT.ai.call({mode:'ticket',level:'help desk, Windows/network/printers/AD'}).then(function(j){var t=j.ticket;if(!t||!t.title||!t.story)throw new Error('empty');tk=t;
+    $('#aiTitle').textContent=t.title;$('#aiStory').textContent=t.story;$('#aiAns').value='';$('#aiTicket').hidden=false;$('#aiMsg').textContent=''}).catch(function(x){$('#aiMsg').textContent=err(x)}).then(function(){b.disabled=false})};
+$('#aiGrade').onclick=function(){var a=$('#aiAns').value.trim();if(a.length<15){U.toast('اكتب خطواتك الأول (على الأقل جملتين)');return}
+  var b=$('#aiGrade');b.disabled=true;$('#aiMsg').textContent='بيصحّح...';
+  KT.ai.call({mode:'grade',title:tk.title,story:tk.story,answer:a}).then(function(j){var g=j.grade||{},sc=Math.max(0,Math.min(10,Math.round(+g.score)));if(isNaN(sc))throw new Error('empty');
+    var o=$('#aiOut');o.hidden=false;o.innerHTML='<div class="result show"><b>'+sc+' / 10</b><p></p><h3 style="font-size:16px">اللي كان ناقص</h3><ul id="aiMiss"></ul><h3 style="font-size:16px">الحل النموذجي</h3><p id="aiModel" dir="auto" style="white-space:pre-line"></p></div>';
+    o.querySelector('p').textContent=g.feedback||'';(g.missed||[]).slice(0,6).forEach(function(m){var li=document.createElement('li');li.textContent=m;$('#aiMiss').append(li)});$('#aiModel').textContent=g.model_answer||'';
+    var extra='';if(sc>=7){KT.custom.put('hdai-'+Date.now(),{title:{ar:'تذكرة Help Desk (AI): '+tk.title,en:'AI Help Desk ticket: '+tk.title},type:'practice',source:{name:'AI Help Desk Practice',url:null},skills:['Troubleshooting'],date:KT.today(),score:sc,note:'الدرجة: '+sc+'/10'});extra='اتسجّل في إنجازاتك.';U.burst(innerWidth/2,innerHeight/2)}
+    $('#aiMsg').textContent=extra}).catch(function(x){$('#aiMsg').textContent=err(x)}).then(function(){b.disabled=false})};
+aiShow();KT.onChange(aiShow);(KT.ready||Promise.resolve()).then(aiShow);
+</script>
+</body>
+</html>
