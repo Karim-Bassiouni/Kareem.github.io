@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,8 @@
 <meta name="description" content="Portfolio of Kareem Mohamed, IT Help Desk Specialist in Egypt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
-<style>html,body{overflow-x:clip}
+<link rel="stylesheet" href="css/base.css">
+<style>
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:82vh;padding:20px 0 50px}
 .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.2}
 .type{font:600 clamp(20px,3vw,28px) "Baloo Bhaijaan 2",sans-serif;color:var(--cyan);min-height:1.8em;direction:ltr;text-align:start}
@@ -25,7 +25,7 @@ html[dir=rtl] .type{text-align:right}
 #buddy #me{display:block;width:min(100%,300px);max-height:460px;object-fit:contain;margin:0 auto;cursor:pointer;filter:drop-shadow(0 14px 14px #0005);animation:breathe 3.6s ease-in-out infinite}
 #buddy.talking #me{animation:talkjig .3s ease-in-out infinite alternate}
 @keyframes talkjig{from{transform:rotate(-1.5deg) scale(1)}to{transform:rotate(1.5deg) scale(1.02)}}
-#say{position:absolute;bottom:calc(100% - 118px);left:0;right:0;background:#fff;color:#0d2748;border-radius:18px;padding:10px 15px;font-size:14px;line-height:1.7;box-shadow:0 10px 30px #0004;transition:opacity .3s,transform .3s;z-index:2}
+#say{position:absolute;bottom:calc(100% - 118px);left:0;right:0;background:#fff;color:#0d2748;border:1px solid #d3e0f5;border-radius:18px;padding:10px 15px;font-size:14px;line-height:1.7;box-shadow:0 10px 30px #1f5bff33;transition:opacity .3s,transform .3s;z-index:2}
 #say::after{content:"";position:absolute;bottom:-9px;left:48%;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
 #say.off{opacity:0;transform:translateY(10px) scale(.95);pointer-events:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
@@ -39,7 +39,7 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 .cable{display:block;width:100%;height:46px;overflow:visible}
 .cable path{fill:none;stroke-width:4;stroke-linecap:round}
 .cable .base{stroke:var(--line)}
-.cable .flow{stroke:var(--cyan);stroke-dasharray:14 70;animation:flow 1.6s linear infinite}
+.cable .flow{stroke:var(--cyan);stroke-dasharray:14 70;animation:flow 1.6s linear infinite;filter:drop-shadow(0 0 5px var(--sky))}
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
 .photos{position:relative;height:430px;direction:ltr}
 .photos figure{position:absolute;margin:0;padding:8px;background:#fff;border-radius:18px;box-shadow:0 18px 40px #0005;transition:transform .4s;animation:float 6s ease-in-out infinite}
@@ -49,7 +49,7 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 .photos figure:hover{z-index:2;transform:scale(1.07)}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
 .facts div{border-inline-start:4px solid var(--cyan);padding-inline-start:12px}
-.facts div:nth-child(2n){border-color:var(--yellow)}
+.facts div:nth-child(2n){border-color:var(--ytext)}
 .facts small{display:block;color:var(--soft)}
 .job{background:var(--bg2);border:2px solid var(--line);border-radius:26px;padding:24px 28px}
 .job li{margin:8px 0}
@@ -83,15 +83,15 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:width .8s}
 .ach{display:grid;gap:12px}
 .ach article{background:var(--bg2);border:2px solid var(--line);border-radius:20px;padding:14px 18px;border-inline-start:6px solid var(--cyan)}
-.ach article:nth-child(3n+2){border-inline-start-color:var(--yellow)}.ach article:nth-child(3n){border-inline-start-color:var(--coral)}
+.ach article:nth-child(3n+2){border-inline-start-color:var(--ytext)}.ach article:nth-child(3n){border-inline-start-color:var(--coral)}
 .ach h3{font-size:18px}
 .ach .m{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--soft);font-size:14px}
 .ach .m .d{color:var(--cyan);font-weight:600}
 .ach p{margin:6px 0 0;white-space:pre-wrap}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:18px 22px;color:var(--soft)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.badges span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:30px;padding:4px 14px;font-size:14px;background:var(--bg2)}.badges span.on{border-color:var(--yellow);animation:pop .5s both}.badges span.off{opacity:.38;filter:grayscale(1)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.badges span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:30px;padding:4px 14px;font-size:14px;background:var(--bg2)}.badges span.on{border-color:var(--ytext);animation:pop .5s both}.badges span.off{opacity:.38;filter:grayscale(1)}
 .earned{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-.earned span,#skillBox span.earned{background:var(--yellow);color:#1c1600;border-color:var(--yellow);border-radius:20px;padding:0 12px;font-size:14px;direction:ltr}
+.earned span,#skillBox span.earned{background:var(--yellow);color:#231a00;border-color:var(--ytext);border-radius:20px;padding:0 12px;font-size:14px;direction:ltr}
 #skillBox span.earned{padding:3px 12px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{display:block;color:var(--ink);text-decoration:none}
@@ -106,7 +106,7 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 .tags span{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:13px;direction:ltr}
 .box details{margin-top:8px}.box summary{cursor:pointer;color:var(--cyan)}
 .box pre{direction:ltr;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font-size:13px;line-height:1.5}
-.streak{color:var(--yellow);font-weight:600;margin-top:2px;display:block}
+.streak{color:var(--ytext);font-weight:600;margin-top:2px;display:block}
 @media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
 footer{text-align:center;padding:50px 0 190px}
 .js .reveal{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .7s,transform .7s cubic-bezier(.2,1.4,.4,1)}
@@ -129,54 +129,94 @@ footer{text-align:center;padding:50px 0 190px}
 .ring{display:none}
 #buddy{width:250px}
 .photos{height:400px}
-nav a.link{display:none}
 }
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 
+/* ---- Volt Light hero + sections ---- */
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 11%,transparent);border-radius:30px;padding:2px 14px;margin-bottom:6px}
+.tag b{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow);animation:flick 1.6s infinite}
+.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;width:fit-content;padding-bottom:.1em}
+.hero{padding-top:10px}
+.stage .aura{position:absolute;left:50%;top:55%;width:min(400px,92%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sky) 34%,transparent),color-mix(in srgb,var(--vio) 12%,transparent) 48%,transparent 70%);animation:aura 4s ease-in-out infinite}
+@keyframes aura{50%{transform:scale(1.07);opacity:.8}}
+.ring::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid transparent;border-top-color:var(--sky);border-bottom-color:var(--yellow);animation:spin 6s linear infinite}
+.ring b{background:var(--bg2);box-shadow:var(--sh)}
+.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.arcs path{fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 0 6px var(--sky));animation:arc 4.6s infinite}
+.arcs path:nth-child(2){stroke:var(--yellow);animation-delay:.08s}.arcs path:nth-child(3){animation-delay:2.2s}.arcs path:nth-child(4){stroke:var(--yellow);animation-delay:2.3s}
+@keyframes arc{0%,86%,100%{opacity:0}87%,89%{opacity:1}88%,90%{opacity:.2}91%{opacity:.9}93%{opacity:0}}
+#buddy{z-index:2}
+#buddy #me{filter:drop-shadow(0 16px 18px #1f5bff40)}
+section h2::after{content:"";display:block;width:64px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--sky),var(--yellow));box-shadow:0 0 12px var(--sky)}
+.box,.job,#skillBox,.ach article{box-shadow:var(--sh)}
+.box:hover{box-shadow:var(--sh2);border-color:var(--cyan)}
+.live{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;padding:0 0 24px}
+.lv{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:16px 18px 14px;box-shadow:var(--sh)}
+.lv::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--sky),var(--yellow),var(--vio),var(--sky));background-size:200% 100%;animation:slide 3s linear infinite}
+@keyframes slide{to{background-position:-200% 0}}
+.lv b{display:block;font:800 32px/1.2 "Baloo Bhaijaan 2",sans-serif;color:var(--cyan)}
+.lv.now b{font-size:17px;line-height:1.55;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:600}
+.lv small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:820px){
+.live{grid-template-columns:1fr 1fr}.lv.now{grid-column:1/-1}
+.hero{text-align:center}.hero h1,.type{margin-inline:auto;text-align:center}.hero p{margin-inline:auto}.actions{justify-content:center}
+.stage{padding-top:6px}.arcs{display:none}
+section{padding:44px 0}
+}
+@media(max-width:380px){.lv b{font-size:26px}.actions .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
 <div id="bar"></div>
 <div class="wrap">
-<nav>
-  <span class="logo"><i></i>Kareem.IT</span>
-  <a class="link" href="#about" data-t="nAbout"></a>
-  <a class="link" href="#skills" data-t="nSkills"></a>
-  <a class="link" href="#journey" data-t="nJourney"></a>
-  <a class="link" href="#achievements" data-t="nAch"></a>
-  <a class="link" href="#practice" data-t="nPractice"></a>
-  <a class="link" href="#projects" data-t="nProjects"></a>
-  <a href="training.html" data-t="nTrain"></a>
-  <button id="lang" type="button"></button>
-  <button id="theme" type="button" aria-label="theme">🌓</button>
+<nav id="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffd400" stroke="#e0a800" stroke-width="1" stroke-linejoin="round"/></svg>Kareem.IT</a>
+  <div class="menu" id="menu">
+    <a href="#about" data-t="nAbout"></a>
+    <a href="#skills" data-t="nSkills"></a>
+    <a href="#journey" data-t="nJourney"></a>
+    <a href="#achievements" data-t="nAch"></a>
+    <a href="#practice" data-t="nPractice"></a>
+    <a href="#projects" data-t="nProjects"></a>
+    <a href="training.html" data-t="nTrain"></a>
+    <a href="#contact" data-t="nContact"></a>
+    <div class="tools"><button id="lang" type="button"></button><button id="theme" type="button" aria-label="theme">🌓</button></div>
+  </div>
+  <button class="burger" type="button" aria-label="menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </nav>
 
 <header class="hero" id="top">
   <div>
+    <span class="tag"><b></b><span data-t="status"></span></span>
     <h1 data-t="name"></h1>
     <div class="type" id="type"></div>
     <p data-t="intro"></p>
     <div class="actions">
       <a class="btn main" id="cv" href="cv.html" data-t="cv"></a>
-      <a class="btn" href="#contact" data-t="talk"></a>
+      <a class="btn spark" href="#contact" data-t="talk"></a>
     </div>
   </div>
   <div class="stage" id="stage">
+    <div class="aura" aria-hidden="true"></div>
     <div class="ring" aria-hidden="true"><b>🖥️</b><b>🌐</b><b>🛠️</b><b>🔒</b></div>
+    <svg class="arcs" viewBox="0 0 400 480" aria-hidden="true"><path d="M40 120 78 146 62 186 112 214"/><path d="M362 96 326 128 346 168 298 198"/><path d="M30 340 70 318 52 288 104 262"/><path d="M372 360 336 332 354 304 306 284"/></svg>
     <div id="buddy" data-outfit="0">
       <div id="say" class="off" aria-live="polite"></div>
-            <div id="me" role="img" aria-label="Kareem cartoon"></div>
+            <img id="me" src="assets/kw/s11.webp" alt="Kareem cartoon" draggable="false">
       <div class="chips" id="chips"></div>
     </div>
   </div>
 </header>
 
-<svg class="cable" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 23 C200 -10 300 56 500 23 S800 -10 1000 23"/><path class="flow" d="M0 23 C200 -10 300 56 500 23 S800 -10 1000 23"/></svg>
-<div class="wrap"><div class="statstrip reveal" id="statstrip" aria-label="إحصائيات"><div><b id="sLabs">0</b><span>لابات</span></div><div><b id="sProj">0</b><span>مشاريع</span></div><div><b id="sSk">0</b><span>مهارات</span></div><div><b id="sAch">0</b><span>إنجازات</span></div></div></div>
-<script>(function(){function f(){try{var a=KT.achievements(),labs=a.filter(function(x){return String(x.id).indexOf('lab-')===0}).length;
- var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};set('sLabs',labs);set('sProj',KT.projects.list().length);set('sSk',KT.earnedSkills().length);set('sAch',a.length)}catch(e){}}
- if(window.KT){f();KT.onChange&&KT.onChange(f)}else addEventListener('load',f)})()</script>
+<div class="live reveal" aria-label="live status">
+  <div class="lv now"><small data-t="liveNow"></small><b id="nowT">...</b><small id="nowW"></small></div>
+  <div class="lv"><b id="lvPct">0%</b><small data-t="livePct"></small></div>
+  <div class="lv"><b id="lvDone">0</b><small data-t="liveDone"></small></div>
+  <div class="lv"><b id="lvStreak">0</b><small data-t="liveStreak"></small></div>
+</div>
 
+<svg class="cable" viewBox="0 0 1000 46" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 23 C200 -10 300 56 500 23 S800 -10 1000 23"/><path class="flow" d="M0 23 C200 -10 300 56 500 23 S800 -10 1000 23"/></svg>
 
 <section id="about">
   <h2 class="reveal" data-t="hAbout"></h2>
@@ -233,6 +273,7 @@ nav a.link{display:none}
   <h2 class="reveal" data-t="hPractice"></h2>
   <p class="reveal" data-t="practiceHint"></p>
   <div class="cards">
+    <a class="box reveal tilt card" href="learn.html"><span class="big">📚</span><h3 data-t="pLearn"></h3><p data-t="pLearnD"></p></a>
     <a class="box reveal tilt card" href="quiz.html"><span class="big">🧠</span><h3 data-t="pQuiz"></h3><p data-t="pQuizD"></p></a>
     <a class="box reveal tilt card" href="helpdesk.html"><span class="big">🎧</span><h3 data-t="pHd"></h3><p data-t="pHdD"></p></a>
     <a class="box reveal tilt card" href="tools.html"><span class="big">🧮</span><h3 data-t="pTools"></h3><p data-t="pToolsD"></p></a>
@@ -262,15 +303,15 @@ nav a.link{display:none}
 </div>
 
 <script src="js/curriculum.js"></script>
-<script src="config.js"></script><script src="js/store.js"></script>
-<script>window.KT_BUDDY_CHAT_ONLY=true</script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script>
+<script>window.KT_BUDDY_CHAT_ONLY=true</script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
 <script>
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const calm=false;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T={ar:{
-nAbout:'عني',nSkills:'مهاراتي',nJourney:'رحلتي',nProjects:'مشاريعي',nTrain:'خطة التدريب',
+nContact:'تواصل',status:'متصل وشغّال ⚡',liveNow:'بذاكر دلوقتي',livePct:'من الخطة خلصت',liveDone:'مهمة منجزة',liveStreak:'يوم ورا بعض',nAbout:'عني',nSkills:'مهاراتي',nJourney:'رحلتي',nProjects:'مشاريعي',nTrain:'خطة التدريب',
 name:'كريم محمد',intro:'أخصائي دعم فني خريج فيزياء وحاسب. بشخّص مشاكل الأجهزة والبرامج والشبكة وبحلها، وهدفي أبقى مهندس شبكات.',
 cv:'حمّل الـ CV',talk:'كلّمني',hAbout:'مين أنا؟',
 about:'خريج فيزياء وعلوم حاسب من جامعة المنوفية (2022). شغال دلوقتي في الدعم الفني، ومتدرب على إدارة ويندوز وأساسيات الشبكات، وبحب أوصل لأصل المشكلة.',
@@ -278,7 +319,7 @@ f1k:'المكان',f1v:'القاهرة، مصر',f2k:'اللغات',f2v:'الع�
 hWork:'شغلي',jobT:'فني دعم فني (IT Help Desk)',jobD:'شركة السويس للصلب، من ديسمبر 2025 لحد دلوقتي',
 duties:['دعم المستخدمين في مشاكل الأجهزة والبرامج والاتصال على Windows 10/11','تثبيت وإعداد وصيانة الأجهزة واللابتوبات والطابعات','إدارة حسابات المستخدمين والصلاحيات','حل مشاكل LAN و Wi-Fi و TCP/IP وتصعيد الحالات المعقدة','توثيق المشاكل والحلول والإجراءات','تجهيز أنظمة التشغيل والبرامج على أجهزة الشركة'],
 hSkills:'خريطة مهاراتي',skillsHint:'دوس على أي جهاز في الشبكة وشوف اللي وراه.',
-hJourney:'كورسات وشهادات',nAch:'إنجازاتي',nPractice:'تدريب',hPractice:'تدريب بتصحيح',practiceHint:'بتدرّب نفسي هنا وبتتسجل نتايجي في إنجازاتي تلقائياً.',pQuiz:'كويزات',pQuizD:'4 أسئلة لكل أسبوع ومراجعة بفواصل زمنية.',pHd:'تمارين Help Desk',pHdD:'تذاكر حقيقية الطابع، وخطوات تشخيص بدرجة من 10.',pTools:'أدوات الشبكات',pToolsD:'حاسبة Subnetting وتدريب عليها.',cvPdf:'CV (PDF)',streakT:n=>`🔥 ${n} يوم ورا بعض`,openProject:'افتح المشروع',codeT:'اعرض الكود',hAch:'إنجازاتي في الخطة',achHint:'كل مهمة بخلّصها في خطة التدريب بتظهر هنا لوحدها، بمصدرها وتاريخ ما بدأتها وخلصتها.',achCount:(d,t)=>`خلّصت ${d} من ${t} مهمة`,achEmpty:'لسه مفيش إنجازات هنا. أول مهمة هخلّصها هتظهر في المكان ده.',showAll:'اعرض كل الإنجازات',showLess:'اعرض الأحدث بس',started:'بدأت',finished:'خلصت',proof:'إثبات الشغل',earnedT:'مهارات اتكسبت من الخطة',types:{watch:'مشاهدة',lab:'لاب',practice:'تطبيق',project:'مشروع',quiz:'اختبار'},
+hJourney:'كورسات وشهادات',nAch:'إنجازاتي',nPractice:'تدريب',hPractice:'تدريب بتصحيح',practiceHint:'بتدرّب نفسي هنا وبتتسجل نتايجي في إنجازاتي تلقائياً.',pLearn:'المنهج',pLearnD:'شرح مفصّل بالترتيب، بعده مثال بأنيميشن، بعده اختبار. عربي وإنجليزي.',pQuiz:'كويزات',pQuizD:'4 أسئلة لكل أسبوع ومراجعة بفواصل زمنية.',pHd:'تمارين Help Desk',pHdD:'تذاكر حقيقية الطابع، وخطوات تشخيص بدرجة من 10.',pTools:'أدوات الشبكات',pToolsD:'حاسبة Subnetting وتدريب عليها.',cvPdf:'CV (PDF)',streakT:n=>`🔥 ${n} يوم ورا بعض`,openProject:'افتح المشروع',codeT:'اعرض الكود',hAch:'إنجازاتي في الخطة',achHint:'كل مهمة بخلّصها في خطة التدريب بتظهر هنا لوحدها، بمصدرها وتاريخ ما بدأتها وخلصتها.',achCount:(d,t)=>`خلّصت ${d} من ${t} مهمة`,achEmpty:'لسه مفيش إنجازات هنا. أول مهمة هخلّصها هتظهر في المكان ده.',showAll:'اعرض كل الإنجازات',showLess:'اعرض الأحدث بس',started:'بدأت',finished:'خلصت',proof:'إثبات الشغل',earnedT:'مهارات اتكسبت من الخطة',types:{watch:'مشاهدة',lab:'لاب',practice:'تطبيق',project:'مشروع',quiz:'اختبار'},
 hProjects:'مشاريعي',labT:'معمل دعم فني منزلي (2024–2025)',labD:'أجهزة افتراضية بويندوز 10/11 وويندوز سيرفر للتدريب على تثبيت الأنظمة وإدارة المستخدمين وإعداد الشبكة وحل الأعطال.',
 nextT:'المشروع الجاي',nextD:'المكان ده محجوز. ضيف مشاريعك بالصور والكود من صفحة "لوحتي".',
 hContact:'يلا نتكلم',mail:'ابعتلي إيميل',lang:'English',
@@ -287,7 +328,7 @@ chips:{who:'مين كريم؟',can:'بيعرف يعمل إيه؟',work:'شغال
 say:{hi:'أهلاً! أنا كريم الكرتوني 👋 اسألني من الزراير اللي تحت، أو انزل وأنا معاك.',who:'أنا كريم محمد، خريج فيزياء وحاسب من المنوفية، وشغال دعم فني.',can:'ويندوز، صيانة أجهزة وطابعات، حسابات وصلاحيات، وأساسيات شبكات: IP و VLAN و DNS و DHCP.',work:'في شركة السويس للصلب، IT Help Desk من ديسمبر 2025.',reach:'من الزراير اللي في آخر الصفحة: إيميل أو LinkedIn أو GitHub. ونزّل الـ CV من فوق!',look:'إيه رأيك في اللوك ده؟ 😎',poke:['آي! بتزغزغني 😄','عندك مشكلة في الجهاز؟ جرّبت تعمل Restart؟ 😂','ping كريم... Reply received ✅'],
 about:'دي صوري الحقيقية… الكرتون أحلى، صح؟ 😄',work_s:'هنا بقى شغلي اليومي: مستخدم عنده مشكلة، وأنا أحلها.',skills:'دوس على أي جهاز في الشبكة وأنا أقولك أعرف فيه إيه.',journey:'دي الكورسات اللي خلصتها، ولسه فيه جاي كتير 💪',practice:'بدرّب نفسي هنا، وتحداني لو عايز 😎',ach:'ده شغلي في الخطة، بيتحدث لوحده كل ما أخلّص حاجة 📈',projects:'بنيت معمل في البيت عشان أكسر وأصلّح براحتي.',contact:'وصلت للآخر! ابعتلي، مش بعضّ 😄'}},
 en:{
-nAbout:'About',nSkills:'Skills',nJourney:'Courses',nProjects:'Projects',nTrain:'Training plan',
+nContact:'Contact',status:'Online and working ⚡',liveNow:'Studying now',livePct:'of the plan done',liveDone:'tasks done',liveStreak:'day streak',nAbout:'About',nSkills:'Skills',nJourney:'Courses',nProjects:'Projects',nTrain:'Training plan',
 name:'Kareem Mohamed',intro:'IT Help Desk specialist with a Physics & Computer Science degree. I diagnose and fix hardware, software and network problems, and I am working toward a network engineering career.',
 cv:'Download CV',talk:'Contact me',hAbout:'About me',
 about:'Physics & Computer Science graduate from Menoufia University (2022). I work in IT support, trained in Windows administration and networking fundamentals, and I like getting to the root of a problem.',
@@ -295,7 +336,7 @@ f1k:'Location',f1v:'Cairo, Egypt',f2k:'Languages',f2v:'Arabic (native), English 
 hWork:'Experience',jobT:'IT Help Desk Technician',jobD:'Suez Steel Company, December 2025 to present',
 duties:['First-line support for hardware, software and connectivity issues on Windows 10/11','Install, configure and maintain desktops, laptops, printers and peripherals','Manage user accounts, permissions and access control','Troubleshoot LAN, Wi-Fi and TCP/IP, escalating complex cases','Document issues, resolutions and IT procedures','Support deployment of operating systems and applications'],
 hSkills:'Skills map',skillsHint:'Click any device on the network to see what is behind it.',
-hJourney:'Courses and certificates',nAch:'Achievements',nPractice:'Practice',hPractice:'Practice with grading',practiceHint:'I practise here and my results are recorded in my achievements automatically.',pQuiz:'Quizzes',pQuizD:'Four questions per week plus spaced review.',pHd:'Help Desk drills',pHdD:'Realistic tickets, graded diagnosis steps out of 10.',pTools:'Network tools',pToolsD:'A subnet calculator and practice mode.',cvPdf:'CV (PDF)',streakT:n=>`🔥 ${n}-day streak`,openProject:'Open project',codeT:'Show code',hAch:'Training achievements',achHint:'Every task I finish in my training plan shows up here automatically, with its source and the dates I started and finished.',achCount:(d,t)=>`${d} of ${t} tasks done`,achEmpty:'No achievements yet. The first task I finish will appear here.',showAll:'Show all achievements',showLess:'Show latest only',started:'Started',finished:'Finished',proof:'Proof of work',earnedT:'Skills earned from the plan',types:{watch:'Course',lab:'Lab',practice:'Practice',project:'Project',quiz:'Quiz'},
+hJourney:'Courses and certificates',nAch:'Achievements',nPractice:'Practice',hPractice:'Practice with grading',practiceHint:'I practise here and my results are recorded in my achievements automatically.',pLearn:'Curriculum',pLearnD:'Detailed explanation in order, then an animated example, then a quiz. Arabic and English.',pQuiz:'Quizzes',pQuizD:'Four questions per week plus spaced review.',pHd:'Help Desk drills',pHdD:'Realistic tickets, graded diagnosis steps out of 10.',pTools:'Network tools',pToolsD:'A subnet calculator and practice mode.',cvPdf:'CV (PDF)',streakT:n=>`🔥 ${n}-day streak`,openProject:'Open project',codeT:'Show code',hAch:'Training achievements',achHint:'Every task I finish in my training plan shows up here automatically, with its source and the dates I started and finished.',achCount:(d,t)=>`${d} of ${t} tasks done`,achEmpty:'No achievements yet. The first task I finish will appear here.',showAll:'Show all achievements',showLess:'Show latest only',started:'Started',finished:'Finished',proof:'Proof of work',earnedT:'Skills earned from the plan',types:{watch:'Course',lab:'Lab',practice:'Practice',project:'Project',quiz:'Quiz'},
 hProjects:'Projects',labT:'IT support home lab (2024–2025)',labD:'Virtual machines running Windows 10/11 and Windows Server to practise OS deployment, user management, network configuration and troubleshooting.',
 nextT:'Next project',nextD:'This slot is reserved. Add projects with images and code from the admin page.',
 hContact:'Let’s talk',mail:'Email me',lang:'العربية',
@@ -345,8 +386,7 @@ function renderChips(){
 const NS='http://www.w3.org/2000/svg';
 /* outfits: the character sheet poses */
 const SK=['s11','o3','o4','o5','o2','o6','p1','p2','s15'];let ski=0;
-function pose(n){var C=window.KT&&KT.cast;if(C&&meA){C.wave(meA).then(function(){C.idle(meA)})}}
-var meA=null;(function(){function go(){var C=KT.cast,el=document.getElementById('me');if(!C||!el||meA)return;var px=innerWidth<700?250:330;meA=C.make('hero',px);el.style.height=(px*1.08)+'px';el.style.animation='none';el.style.filter='none';el.style.position='relative';el.append(meA.el);meA.el.style.left='50%';meA.el.style.bottom='0';meA.el.style.position='absolute';meA.el.style.transform='none';C.idle(meA)}if(document.readyState==='complete')go();else addEventListener('load',go)})()
+function pose(n){$('#me').src='assets/kw/'+n+'.webp'}
 const hero=new IntersectionObserver(([en])=>{window.KT.world&&KT.world.hide(en.isIntersecting)},{threshold:.35});hero.observe($('#stage'));
 /* comment on each section */
 const secKey={about:'about',work:'work_s',skills:'skills',journey:'journey',achievements:'ach',practice:'practice',projects:'projects',contact:'contact'};
@@ -365,13 +405,13 @@ function showSkill(i){picked=i;earnedSet=new Set(KT.earnedSkills().map(s=>s.name
 function buildTopo(){
   const svg=$('#topo'),c={x:260,y:215};
   skills.forEach((s,i)=>{svg.append(el('line',{x1:c.x,y1:c.y,x2:s.x,y2:s.y}));
-    const p=el('circle',{r:6,fill:i%2?'#ffc845':'#31d6c8'});
+    const p=el('circle',{r:6,fill:i%2?'#ffc400':'#1f5bff'});
     if(!calm)p.append(el('animateMotion',{dur:(1.6+i*.25)+'s',repeatCount:'indefinite',path:`M${c.x} ${c.y}L${s.x} ${s.y}`}));else p.setAttribute('opacity',0);
     svg.append(p)});
   skills.forEach((s,i)=>{const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':s.n});
     g.append(el('circle',{cx:s.x,cy:s.y,r:32}),el('text',{x:s.x,y:s.y+8,class:'emoji'},s.i),el('text',{x:s.x,y:s.y+48},s.n));
     g.onclick=()=>showSkill(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showSkill(i)}};svg.append(g)});
-  svg.append(el('circle',{cx:c.x,cy:c.y,r:44,fill:'#ffc845'}),el('text',{x:c.x,y:c.y+9,class:'emoji',style:'font-size:30px'},'👨‍💻'));
+  svg.append(el('circle',{cx:c.x,cy:c.y,r:44,fill:'#ffc400'}),el('text',{x:c.x,y:c.y+9,class:'emoji',style:'font-size:30px'},'👨‍💻'));
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 function renderProjects(){
@@ -418,11 +458,11 @@ function renderLang(){
   $('#duties').innerHTML=t.duties.map(d=>`<li>${d}</li>`).join('');
   $('#timeline').innerHTML=courses.map(([n,src,d])=>`<div class="item reveal"><h3 dir="auto">${n.replace('&','&amp;')}</h3>${src?`<b dir="auto">${src}</b>`:''}<p>${d[lang]}</p></div>`).join('');
   $$('.reveal:not(.in)').forEach(n=>io.observe(n));
-  renderChips();renderAch();renderProjects();
+  renderChips();renderAch();renderProjects();if(window.renderLive)renderLive();
 }
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';store.set('pf_lang',lang);renderLang();speak(T[lang].say.hi)};
-const savedTheme=store.get('pf_theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
-$('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';store.set('pf_theme',r.dataset.theme)};
+const savedTheme=store.get('pf_theme2');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+$('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';store.set('pf_theme2',r.dataset.theme)};
 /* typing roles */
 let ri=0,ci=0,del=false;
 (function loop(){const roles=T[lang].roles,w=roles[ri%roles.length];
@@ -435,15 +475,25 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.
 $$('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{if(calm||e.pointerType==='touch')return;const r=c.getBoundingClientRect();
   c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`});
   c.addEventListener('pointerleave',()=>c.style.transform='')});
-buildTopo();showSkill(0);renderLang();
+
+/* ---------- live status strip ---------- */
+function renderLive(){
+  const st=KT.stats(),C=KT.curriculum,P=KT.progress;let wk=null,task=null;
+  for(const w of C.weeks){const t=w.tasks.find(x=>P.status(x.id)!=='done');if(t){wk=w;task=t;break}}
+  $('#nowT').textContent=task?task[lang]:(lang==='ar'?'خلّصت كل المهام! 🎉':'All tasks done! 🎉');
+  $('#nowW').textContent=wk?(lang==='ar'?'الأسبوع ':'Week ')+wk.n+' · '+wk[lang]:'';
+  (KT.fx?KT.fx.count:(e,v,x)=>e.textContent=v+(x||''))($('#lvPct'),st.pct,'%');
+  (KT.fx?KT.fx.count:(e,v)=>e.textContent=v)($('#lvDone'),st.done);
+  (KT.fx?KT.fx.count:(e,v)=>e.textContent=v)($('#lvStreak'),KT.streak());
+}
+KT.progress.onChange(renderLive);
+/* ---------- navbar: hamburger + section highlight ---------- */
+KT.ui.burger($('#nav'));
+const spyLinks=Object.fromEntries($$('.menu a[href^="#"]').map(a=>[a.getAttribute('href').slice(1),a]));
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;$$('.menu a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));const a=spyLinks[en.target.id];if(a)a.setAttribute('aria-current','true')}),{rootMargin:'-40% 0px -55% 0px'});
+Object.keys(spyLinks).forEach(id=>{const e=document.getElementById(id);if(e)spy.observe(e)});
+buildTopo();showSkill(0);renderLang();renderLive();
 setTimeout(()=>{replay('wave',2600);speak(T[lang].say.hi)},700);
 </script>
-<script>/* the whole crew sits with Kareem in the hero */
-(function(){function go(){var C=KT.cast,st=document.getElementById('stage');if(!C||!st||st.querySelector('#heroCrew'))return;
- var box=document.createElement('div');box.id='heroCrew';box.style.cssText='position:absolute;left:0;right:0;bottom:-100px;height:0;z-index:3';st.append(box);
- var m=innerWidth<700,px=m?118:170,w=st.offsetWidth||400,pos=[['lina',.06],['nagm',.2],['dragon',.74],['ziad',.95]],L=[];
- pos.forEach(function(p){var a=C.make(p[0],px*({nagm:.42,dragon:.78}[p[0]]||1));C.place(a,w*p[1],p[0]==='dragon'?px*.75:0);box.append(a.el);C.idle(a);L.push(a);a.hit.addEventListener('click',function(){C.hop(a);C.say(a,C.rnd(C.LINES[a.kind]),2600)})});
- setInterval(function(){if(document.hidden)return;var a=L[Math.random()*L.length|0];if(a.pet){C.hop(a,16)}else{C.wave(a).then(function(){C.idle(a)})}},3800)}
- if(document.readyState==='complete')go();else addEventListener('load',go)})()</script>
 </body>
 </html>

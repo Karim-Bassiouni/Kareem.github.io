@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لاب Cisco | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
 .wrap{max-width:1280px}
 .ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:22px 0}
@@ -15,7 +15,7 @@
 .goal ul{margin:6px 0 0;padding-inline-start:20px}.goal li.ok{color:var(--cyan)}.goal li.ok::marker{content:"✓ "}
 #term{direction:ltr;text-align:left;background:#05101e;color:#cfe8ff;border:2px solid var(--line);border-radius:20px;padding:20px 24px;height:clamp(520px,66vh,760px);overflow:auto;font:17px/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;cursor:text}
 #term .in{display:flex;gap:0}#term input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit;padding:0}
-#term .ok{color:#31d6c8}#term .err{color:#ff8f84}
+#term .ok{color:#4dd6ff}#term .err{color:#ff8f84}
 .hint{margin-top:12px}.hint pre{direction:ltr;text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:16px 20px;white-space:pre-wrap;font:16px/1.7 ui-monospace,Menlo,Consolas,monospace}
 </style>
 </head>
@@ -31,7 +31,7 @@
 <div class="actions" style="font-size:18px"><button type="button" id="reset">ابدأ المهمة من الأول</button><button type="button" id="hintb">اعرض الحل</button></div>
 <div class="hint" id="hint" hidden></div>
 </div>
-<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
 <script>
 var U=KT.ui,$=U.$;U.nav('lab.html');U.bar();
 var MS=[

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خطة التدريب | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
 .top{padding:26px 0 10px}
 .top h1{font-size:clamp(32px,5vw,52px)}
@@ -35,7 +35,7 @@ summary::-webkit-details-marker{display:none}
 .wt b{font:600 19px "Baloo Bhaijaan 2",sans-serif;display:block}
 .wt small{color:var(--soft)}
 .wc{font-weight:600;white-space:nowrap}
-.wc .tagnow{display:inline-block;background:var(--yellow);color:#1c1600;border-radius:20px;padding:0 10px;font-size:12px;margin-inline-end:8px;animation:blinkled 1.6s infinite}
+.wc .tagnow{display:inline-block;background:var(--yellow);color:#231a00;border-radius:20px;padding:0 10px;font-size:12px;margin-inline-end:8px;animation:blinkled 1.6s infinite}
 .mini{height:6px;border-radius:6px;background:var(--bg);margin-top:6px;overflow:hidden}.mini i{display:block;height:100%;background:var(--cyan);width:0;transition:width .5s}
 .wbody{padding:0 20px 18px;border-top:1px dashed var(--line)}
 .goal{color:var(--soft);margin:12px 0}
@@ -43,13 +43,13 @@ ul.tasks{list-style:none;margin:0;padding:0}
 .task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
 .task:last-child{border:0}
 .state{width:34px;height:34px;padding:0;border-radius:50%;font-size:17px;line-height:30px;display:grid;place-items:center;background:var(--bg);margin-top:2px}
-.s-doing .state{border-color:var(--yellow);color:var(--yellow)}
+.s-doing .state{border-color:var(--ytext);color:var(--ytext)}
 .s-done .state{background:var(--cyan);border-color:var(--cyan);color:var(--on)}
 .s-done .ttl{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--cyan)}
 .ttl{display:block}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--soft);margin-top:2px}
 .badge{border:1px solid var(--line);border-radius:20px;padding:0 10px;font-size:12px;color:var(--ink)}
-.badge.lab{border-color:var(--cyan)}.badge.project{border-color:var(--yellow)}.badge.quiz{border-color:var(--coral)}
+.badge.lab{border-color:var(--cyan)}.badge.project{border-color:var(--ytext)}.badge.quiz{border-color:var(--coral)}
 .dates{color:var(--cyan);font-weight:600}
 .nb{padding:4px 10px;font-size:15px}
 .notebox{display:none;grid-column:2/4;gap:8px;margin-top:4px}
@@ -59,8 +59,8 @@ ul.tasks{list-style:none;margin:0;padding:0}
 .notebox label{font-size:13px;color:var(--soft)}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;gap:4px;margin-top:12px;direction:ltr;overflow-x:auto;padding-bottom:4px}
 .heat i{border-radius:4px;background:var(--bg);border:1px solid var(--line)}
-.heat i.l1{background:#31d6c855;border-color:#31d6c8}.heat i.l2{background:#31d6c8aa;border-color:#31d6c8}.heat i.l3{background:#ffc845;border-color:#ffc845}.heat i.l4{background:#ff6f61;border-color:#ff6f61}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--yellow);color:#1c1600;font-weight:600;padding:12px 22px;border-radius:30px;z-index:60;transition:transform .45s cubic-bezier(.2,1.5,.4,1);max-width:90vw;text-align:center}
+.heat i.l1{background:#1f5bff55;border-color:#1f5bff}.heat i.l2{background:#1f5bffaa;border-color:#1f5bff}.heat i.l3{background:#ffc400;border-color:#ffc400}.heat i.l4{background:#e8453c;border-color:#e8453c}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--yellow);color:#231a00;font-weight:600;padding:12px 22px;border-radius:30px;z-index:60;transition:transform .45s cubic-bezier(.2,1.5,.4,1);max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 #burst{position:fixed;inset:0;pointer-events:none;z-index:55}
 @keyframes slide{to{background-position:28px 0}}
@@ -114,13 +114,13 @@ ul.tasks{list-style:none;margin:0;padding:0}
 <script src="js/curriculum.js"></script>
 <script src="config.js"></script><script src="js/store.js"></script>
 <script src="js/common.js"></script>
-<script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
 <script>
 document.documentElement.classList.add('js');
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var calm=false;
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function safe(f){try{return f()}catch(e){return null}}
-var th=safe(function(){return localStorage.getItem('pf_theme')});if(th)document.documentElement.dataset.theme=th;
+var th=safe(function(){return localStorage.getItem('pf_theme2')});if(th)document.documentElement.dataset.theme=th;
 KT.ui.nav('training.html');
 var C=KT.curriculum,P=KT.progress,filter='all',openWeeks={};
 var TYPE={watch:'مشاهدة',lab:'لاب',practice:'تطبيق',project:'مشروع',quiz:'اختبار'};
@@ -158,7 +158,7 @@ function heat(){
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show')},3200)}
 function burst(x,y){
   if(calm)return;var c=$('#burst'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-  var cols=['#31d6c8','#ffc845','#ff6f61','#ffffff'],ps=Array.from({length:46},function(){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*4,c:cols[Math.random()*4|0],l:1}});
+  var cols=['#1f5bff','#ffc400','#e8453c','#ffffff'],ps=Array.from({length:46},function(){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*4,c:cols[Math.random()*4|0],l:1}});
   (function f(){g.clearRect(0,0,c.width,c.height);var alive=0;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.l-=.016;if(p.l>0){alive++;g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*1.6)}});if(alive)requestAnimationFrame(f);else g.clearRect(0,0,c.width,c.height)})();
 }
 function seenLevel(){return +(safe(function(){return localStorage.getItem('kt_reward_seen')})||0)}

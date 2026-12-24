@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كويزات | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
 .modes{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .modes .badge{background:var(--coral);color:#fff;border-radius:20px;padding:0 8px;margin-inline-start:6px;font-size:12px}
@@ -21,13 +21,13 @@
 .q label:hover{border-color:var(--line)}
 .q input{accent-color:var(--cyan);margin-top:6px}
 .q.ok{border-color:var(--cyan)}.q.no{border-color:var(--coral)}
-.q label.right{background:#31d6c833;border-color:var(--cyan)}
-.q label.wrong{background:#ff6f6133;border-color:var(--coral)}
+.q label.right{background:#1f5bff1f;border-color:var(--cyan)}
+.q label.wrong{background:#e8453c26;border-color:var(--coral)}
 .q .why{display:none;margin-top:8px;color:var(--soft)}
 .q.done .why{display:block}
 .result{margin:18px 0;padding:18px 22px;border-radius:22px;border:2px solid var(--yellow);display:none}
 .result.show{display:block}
-.result b{font:800 34px "Baloo Bhaijaan 2",sans-serif;color:var(--yellow)}
+.result b{font:800 34px "Baloo Bhaijaan 2",sans-serif;color:var(--ytext)}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:20px;color:var(--soft)}
 </style>
 </head>
@@ -48,7 +48,7 @@
 <div class="row" id="actions" style="display:none"><button type="button" id="grade" class="btn main">صحّح إجاباتي</button><button type="button" id="again">اختبار جديد بترتيب مختلف</button></div>
 <div class="result" id="result" role="status"></div>
 </div>
-<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/quiz-bank.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/quiz-bank.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
 <script>
 var U=KT.ui,$=U.$,$$=U.$$,Q=KT.quiz,bank=KT.quizBank,mode='week',week=1,current=[],graded=false;
 U.nav('quiz.html');U.bar();

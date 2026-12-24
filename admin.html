@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحتي | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/neon.css">
+<link rel="stylesheet" href="css/base.css">
 <style>
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .pane{display:none}.pane.on{display:block}
@@ -18,14 +18,7 @@
 .it small{color:var(--soft);display:block}
 .note{border:2px dashed var(--yellow);border-radius:16px;padding:12px 16px;margin:14px 0;color:var(--soft)}
 </style>
-<style>
-.adminwrap{display:block}.side .sidehead{display:none}
-@media(min-width:900px){.adminwrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
-.side{position:sticky;top:96px;background:linear-gradient(170deg,rgba(26,64,114,.66),rgba(9,26,52,.75));border:1px solid #31d6c836;border-radius:22px;padding:16px 12px;box-shadow:0 14px 36px #0006}
-.side .sidehead{display:block;font:800 17px "Baloo Bhaijaan 2",sans-serif;padding:2px 12px 10px;border-bottom:1px solid #31d6c833;margin-bottom:10px}
-.side .tabs{flex-direction:column;gap:6px;margin:0}.side .chip{width:100%;text-align:start;border-radius:14px;border-color:transparent;background:transparent}
-.side .chip[aria-pressed=true]{background:linear-gradient(135deg,#31d6c8,#2b7bff);color:#04182e;box-shadow:0 0 20px #31d6c855}}
-</style></head>
+</head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
 <div class="wrap">
@@ -40,13 +33,13 @@
   <div class="actions"><button type="submit" class="btn main" id="lgo">دخول</button></div>
  </form>
 </section>
-<div class="adminwrap"><aside class="side"><div class="sidehead">لوحة الإدارة</div><div class="tabs" id="tabs" role="tablist">
+<div class="tabs" id="tabs" role="tablist">
  <button class="chip" type="button" role="tab" data-t="proj" aria-pressed="true">إضافة مشروع</button>
  <button class="chip" type="button" role="tab" data-t="ach" aria-pressed="false">إضافة إنجاز</button>
  <button class="chip" type="button" role="tab" data-t="nt" aria-pressed="false">ملاحظة جديدة</button>
  <button class="chip" type="button" role="tab" data-t="bk" aria-pressed="false">نسخة احتياطية</button>
  <button class="chip" type="button" role="tab" data-t="st" aria-pressed="false" id="tabSt">حالة الربط</button>
-</div></aside><main class="adminmain">
+</div>
 
 <section class="pane panel on" id="proj">
  <form id="fp" novalidate>
@@ -94,8 +87,8 @@
  <p id="aiRes" class="small" role="status"></p>
  <h3 style="margin-top:22px">زيارات آخر 14 يوم</h3><p class="small">عدّاد بسيط: بيزيد 1 لكل صفحة مرة في الجلسة، من غير كوكيز ولا IP ولا أي بيانات عن الزائر.</p><div id="hits" class="small"></div>
 </section>
-</main></div></div>
-<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/cast.js"></script><script src="js/buddy.js"></script>
+</div>
+<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
 <script>
 var U=KT.ui,$=U.$,$$=U.$$;U.nav('admin.html');U.bar();
 var images=[];
