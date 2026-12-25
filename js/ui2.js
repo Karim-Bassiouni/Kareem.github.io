@@ -2,9 +2,7 @@
    follows the pointer with a soft spotlight, and plays the scroll entrances. */
 (function(){
   var d=document,root=d.documentElement;
-  try{if(localStorage.getItem('pf_motion')==='off')root.classList.add('nomotion')}catch(e){}
-  var sd=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()');
-  if(!sd)root.classList.add('sdf');
+  var sd=true;
   var SEC='.panel,.sc,.m,.wk,.q,.step,.it,.note,.result,.ticket,.goal,.card,.live,.pagehead';
   var SKIP={NAV:1,SVG:1,svg:1,SCRIPT:1,STYLE:1,CANVAS:1};
   var io=null,ring=null;
@@ -13,11 +11,11 @@
     ring=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'80px'})}
   function empty(el){return !el.children.length&&!(el.textContent||'').trim()}
   function mk(el,lvl,i){
-    if(el.dataset.fr)return;el.dataset.fr=1;el.classList.add('fr','fr'+lvl,'rv');
+    if(el.dataset.fr)return;el.dataset.fr=1;el.classList.add('fr','fr'+lvl);
     if(lvl===2){el.style.setProperty('--sx',(i%2?-1:1)*38+'px')}
     el.classList.remove('reveal');
     if(lvl===1&&ring)ring.observe(el);
-    if(!sd&&io)io.observe(el);else if(!sd)el.classList.add('rvin')}
+    }
   function scan(){
     var w=d.querySelector('.wrap');if(!w)return;
     [].forEach.call(w.children,function(c,i){
@@ -38,7 +36,7 @@
   if(d.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
 })();
 ;(function(){
-  if(document.documentElement.classList.contains('nomotion'))return;
+  if(document.documentElement.classList.contains('nomotion')||document.documentElement.classList.contains('rm'))return;
   document.addEventListener('pointerdown',function(e){
     var t=e.target.closest&&e.target.closest('button,.btn,.chip,.tab,.ddb,.menu>a,[role=button]');
     if(!t||t.classList.contains('nopress')||t.closest('.kwa'))return;

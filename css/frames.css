@@ -1,6 +1,5 @@
 /* Frames, electric borders, calm hover motion, scroll entrances, and the dropdown navigation.
-   Loaded after base.css on every page. Fonts: Alexandria (headings) + Readex Pro (text). */
-:root{--fh:"Alexandria","Readex Pro",Tahoma,sans-serif;--fb:"Readex Pro","Alexandria",Tahoma,sans-serif}
+   Loaded after base.css on every page. Fonts: Cairo (headings) + Cairo (text). */
 body{font-family:var(--fb)}
 h1,h2,h3,h4,nav .logo{font-family:var(--fh);letter-spacing:0}
 h1,h2{font-weight:700}
@@ -19,8 +18,8 @@ h1,h2{font-weight:700}
 
 /* electric current running around the border */
 .fr::before,nav::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
-  background:conic-gradient(from var(--a),transparent 0 58%,var(--sky) 70%,#fff 75%,var(--yellow) 80%,transparent 92% 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .4s}
+  background:conic-gradient(from var(--a),transparent 0 58%,var(--sky) 70%,var(--white) 75%,var(--yellow) 80%,transparent 92% 100%);
+  -webkit-mask:linear-gradient(var(--shade) 0 0) content-box,linear-gradient(var(--shade) 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .4s}
 nav::before{opacity:.75;animation:rot 9s linear infinite}
 .fr1.on::before{animation:rot 9s linear infinite}
 .fr1:hover::before{opacity:1;animation-duration:4.5s}
@@ -92,7 +91,7 @@ nav{overflow:visible}
 button,.btn,a.btn,.chip,.tab,.ddb,.menu>a,[role=button]{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button:not(.nopress):active,.btn:active,.chip:active,.tab:active,[role=button]:active{scale:.96;transition:scale .12s ease}
 button,.btn,.chip,.tab{transition:scale .25s cubic-bezier(.2,1.2,.3,1),background .2s,box-shadow .2s,border-color .2s,color .2s}
-.rpl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(34,211,238,.45),rgba(250,204,21,.25) 55%,transparent 70%);transform:scale(0);opacity:.9;animation:rpl .6s ease-out forwards}
+.rpl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 40%,transparent),color-mix(in srgb,var(--accent) 12%,transparent) 55%,transparent 70%);transform:scale(0);opacity:.9;animation:rpl .6s ease-out forwards}
 @keyframes rpl{to{transform:scale(1);opacity:0}}
 .nomotion .rpl{display:none}
 .fr2:active{scale:.992;transition:scale .12s}

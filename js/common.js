@@ -2,6 +2,11 @@
 (function(){
   var KT=window.KT=window.KT||{},U=KT.ui={};
   document.documentElement.classList.add('js');
+  /* Motion policy: the system "reduce motion" setting is respected (calmer, never blank); the site toggle can force full motion on or all motion off. */
+  (function(){var pm=null,rd=false;try{pm=localStorage.getItem('pf_motion')}catch(e){}
+    try{rd=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+    var m={off:pm==='off',rm:rd&&pm!=='on',pref:pm,sys:rd};KT.motion=m;var r=document.documentElement;
+    if(m.off)r.classList.add('nomotion');if(m.rm)r.classList.add('rm');if(pm==='on')r.classList.add('motion-on')})();
   U.$=function(s,r){return(r||document).querySelector(s)};
   U.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   U.esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -11,7 +16,7 @@
   U.toast=function(m){var t=U.$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.append(t)}
     t.textContent=m;t.classList.add('show');clearTimeout(U.toast.h);U.toast.h=setTimeout(function(){t.classList.remove('show')},3200)};
   var LINKS=[['index.html','البورتفوليو'],{g:'التعلّم',items:[['training.html','خطة التدريب'],['learn.html','المنهج'],['quiz.html','كويزات'],['lab.html','لاب Cisco']]},{g:'تدرّب وجرّب',items:[['helpdesk.html','تمارين Help Desk'],['tools.html','أدوات'],['notes.html','ملاحظات']]},['cv.html','CV'],['admin.html','لوحتي']];
-  U.bolt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffd400" stroke="#e0a800" stroke-width="1" stroke-linejoin="round"/></svg>';
+  U.bolt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" class="bolt" stroke-width="1" stroke-linejoin="round"/></svg>';
   /* Hamburger: toggles a vertical menu on small screens. Safe to call again after the nav is re-rendered. */
   U.burger=function(n){
     var b=n.querySelector('.burger');if(!b)return;
@@ -44,7 +49,7 @@
       '<button id="motion" type="button" aria-label="تشغيل أو إيقاف الحركة" title="الحركة">✨</button><button id="theme" type="button" aria-label="الوضع الفاتح والداكن">🌓</button></div></div>'+
       '<button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>';
     U.burger(n);U.dd(n);
-    U.$('#motion').onclick=function(){var off=U.safe(function(){return localStorage.getItem('pf_motion')==='off'});U.safe(function(){localStorage.setItem('pf_motion',off?'on':'off')});location.reload()};
+    U.$('#motion').onclick=function(){var m=KT.motion,quiet=m.off||m.rm;U.safe(function(){localStorage.setItem('pf_motion',quiet?'on':'off')});location.reload()};
     var o=U.$('#out');if(o)o.onclick=function(){KT.auth.logout().then(function(){U.toast('اتسجل الخروج')})};
     U.$('#theme').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';U.safe(function(){localStorage.setItem('pf_theme2',r.dataset.theme)})}};
   if(KT.onChange)KT.onChange(function(){if(U.nav.active)U.nav(U.nav.active)});
@@ -52,7 +57,7 @@
   U.burst=function(x,y){
     if(U.calm)return;var c=U.$('#burst');if(!c){c=document.createElement('canvas');c.id='burst';c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:55';document.body.append(c)}
     var g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-    var cols=['#1f5bff','#00b8f0','#ffc400','#7a45ff'],ps=Array.from({length:46},function(){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*4,c:cols[Math.random()*4|0],l:1}});
+    var cs=getComputedStyle(document.documentElement),cols=['--accent','--accent-d','--ok','--warn'].map(function(n){return cs.getPropertyValue(n).trim()}),ps=Array.from({length:46},function(){var a=Math.random()*Math.PI*2,v=3+Math.random()*7;return{x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:3+Math.random()*4,c:cols[Math.random()*4|0],l:1}});
     (function f(){g.clearRect(0,0,c.width,c.height);var alive=0;ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.99;p.l-=.016;if(p.l>0){alive++;g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.r,p.r*1.6)}});if(alive)requestAnimationFrame(f);else g.clearRect(0,0,c.width,c.height)})()};
   U.shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a};
 })();

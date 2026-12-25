@@ -2,7 +2,7 @@
    then a stepped animated example (scene), then a quiz. Lesson content lives in js/learn-*.js files. */
 (function(){
   var KT=window.KT=window.KT||{},L=KT.learn={tracks:[],lessons:{}};
-  var COL={pri:'#1f5bff',warn:'#ffc400',ret:'#7a45ff',bad:'#e8453c',ok:'#0a9d6b',sky:'#00b8f0'};
+  var COL={pri:'var(--accent)',warn:'var(--warn)',ret:'var(--accent-d)',bad:'var(--bad)',ok:'var(--ok)',sky:'var(--accent)'};
   function $(s,r){return(r||document).querySelector(s)}
   function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

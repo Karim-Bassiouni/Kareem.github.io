@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>أدوات الشبكات | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=14">
-<link rel="stylesheet" href="css/frames.css?v=14">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=15">
+<link rel="stylesheet" href="css/frames.css?v=15">
 <style>
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
 @media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
@@ -21,10 +21,12 @@ table.o td{padding:6px 8px;border-bottom:1px solid var(--line)}table.o td:first-
 .fb{margin-top:10px;min-height:1.6em}.fb.ok{color:var(--cyan)}.fb.no{color:var(--coral)}
 .scorebar{display:flex;gap:16px;margin-top:12px;color:var(--soft)}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="stylesheet" href="css/system.css?v=15">
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas><div id="bar"></div>
-<div class="wrap">
+<div class="wrap container">
 <nav id="nav"></nav>
 <header class="pagehead"><h1>أدوات الشبكات</h1><p>حاسبة Subnetting، ووضع تدريب بيعطيك سؤال عشوائي وإنت تحسبه بإيدك وبعدين تتأكد.</p></header>
 <div class="grid2">
@@ -49,7 +51,7 @@ table.o td{padding:6px 8px;border-bottom:1px solid var(--line)}table.o td:first-
  </section>
 </div>
 </div>
-<script src="js/common.js?v=14"></script><script src="js/net.js?v=14"></script><script src="js/fx.js?v=14"></script><script src="js/world.js?v=14"></script><script src="js/buddy.js?v=14"></script>
+<script src="js/common.js?v=15"></script><script src="js/net.js?v=15"></script><script src="js/fx.js?v=15"></script><script src="js/world.js?v=15"></script><script src="js/buddy.js?v=15"></script>
 <script>
 var U=KT.ui,$=U.$;U.nav('tools.html');U.bar();
 function toInt(a){return((a[0]<<24)|(a[1]<<16)|(a[2]<<8)|a[3])>>>0}
@@ -80,6 +82,7 @@ function check(){var v=$('#ans').value.trim();if(!v)return;var ok=v===q.a,f=$('#
   $('#sOk').textContent=st.ok;$('#sNo').textContent=st.no;$('#sSt').textContent=st.streak}
 $('#chk').onclick=check;$('#nxt').onclick=newQ;$('#ans').addEventListener('keydown',function(e){if(e.key==='Enter')check()});newQ();
 </script>
-<script src="js/ui2.js?v=14"></script>
+<script src="js/ui2.js?v=15"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script><script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script><script src="js/ui3.js?v=15"></script>
 </body>
 </html>

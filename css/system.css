@@ -1,0 +1,144 @@
+/* Design system layer. Loaded LAST on every page. It follows the project brief rule by rule.
+   No colour is written here: every colour is a variable defined in :root (css/base.css). */
+
+/* ---------- 1. space and responsive base ---------- */
+:root{--gap:clamp(14px,2vw,24px);--sec:clamp(44px,6vw,84px);--r:16px}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:clip;color:var(--soft);font-family:var(--fb);font-size:clamp(15px,.3vw + 14px,17px);line-height:1.65}
+.container,.wrap{width:100%;max-width:1140px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+img,video,svg,canvas{max-width:100%}
+img{height:auto}
+section{padding-block:var(--sec)}
+.wrap>.fr1.fr{margin-block:clamp(14px,2vw,22px)!important}
+/* card groups: flexible grid with one gap everywhere */
+.cards,.proj,.list,.live,.grid-auto,.facts,.sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--gap)}
+.live{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.live .lv.now{grid-column:auto}
+/* images keep their shape */
+.photos img,.pimg,.thumbs img,.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pimg{aspect-ratio:16/10}
+.thumbs img{aspect-ratio:64/44}
+
+/* ---------- 2. typography ---------- */
+h1,h2,h3,h4{font-family:var(--fh);color:var(--ink);line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,3.4vw + 1rem,3.75rem);font-weight:800}
+h2{font-size:clamp(1.55rem,2vw + 1rem,2.45rem);font-weight:800}
+h3{font-size:clamp(1.1rem,.7vw + .95rem,1.45rem);font-weight:700}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] h4,.latin{letter-spacing:-.02em}
+p{line-height:1.65;max-width:65ch}
+.hero p,.pagehead p,.lead{max-width:60ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:4px 14px;font:700 .78rem/1.5 var(--fb);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:999px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.lead{margin:10px 0 0;color:var(--soft);font-size:1.02rem}
+.pagehead h1,.hero h1{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ink)!important;width:auto}
+.pagehead{padding:0}
+.pagehead p{color:var(--soft);margin-top:10px}
+section h2::after{display:none}
+section>.eyebrow+h2{margin-top:0}
+.key,.hero h1 em{color:var(--accent);font-style:normal}
+
+/* ---------- 3. cards ---------- */
+.fr2.fr,.box,.card,.sc,.lv,.job,.step,.ach article,#skillBox,.it{background:var(--bg2);border:1px solid var(--line)!important;border-radius:var(--r);box-shadow:var(--sh);padding:clamp(16px,2vw,24px)}
+.fr2.fr,.box,.card,.sc,.lv,.job,.step,.ach article,#skillBox,.it{transition:all .3s ease}
+.fr2.fr:hover,.box:hover,.card:hover,.sc:hover,.lv:hover,.job:hover,.ach article:hover,.it:hover{translate:0 -4px;border-color:var(--accent)!important;box-shadow:var(--sh2)}
+.fr2.fr{transform:none!important}
+/* equal height cards, action pinned to the bottom */
+.cards>*,.proj>*,.list>*,.live>*,.grid-auto>*,.sel>*{display:flex;flex-direction:column;height:100%}
+.cards>* .actions,.proj>* .actions,.grid-auto>* .actions,.cards>* .btn:last-child,.list>* small:last-child,.card>p+*{margin-top:auto}
+.card .big{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;margin-bottom:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-size:26px}
+.card .big .ic,.card .big svg{width:26px;height:26px}
+.sc{text-align:start}
+
+/* ---------- 4. colour: 60 background / 30 surface / 10 accent ---------- */
+body{background:var(--bg)}
+a{color:var(--accent)}
+.btn.main,.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);box-shadow:var(--sh3)}
+.btn.main::after{display:none}
+.btn.spark{background:var(--bg2);border:1px solid var(--accent);color:var(--accent);animation:none}
+::selection{background:var(--accent);color:var(--on)}
+html{scrollbar-color:var(--accent) var(--bg)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent-d)}
+
+/* ---------- 5. motion basics ---------- */
+button,.btn,.chip,.tab,[role=button]{transition:all .25s ease}
+button:not(.nopress):active,.btn:active,.chip:active,.tab:active,[role=button]:active{scale:.98;transition-duration:.1s}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero>div:first-child>*,.pagehead>*,.hero>.stage{animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both}
+.hero>div:first-child>*:nth-child(1),.pagehead>*:nth-child(1){animation-delay:.05s}
+.hero>div:first-child>*:nth-child(2),.pagehead>*:nth-child(2){animation-delay:.15s}
+.hero>div:first-child>*:nth-child(3),.pagehead>*:nth-child(3){animation-delay:.25s}
+.hero>div:first-child>*:nth-child(4),.pagehead>*:nth-child(4){animation-delay:.35s}
+.hero>div:first-child>*:nth-child(5),.pagehead>*:nth-child(5){animation-delay:.45s}
+.hero>div:first-child>*:nth-child(6){animation-delay:.55s}
+.hero>.stage{animation-delay:.3s}
+/* old entrance systems are replaced by AOS */
+.rv,.reveal,.js .reveal{opacity:1!important;transform:none!important;animation:none!important;transition:none}
+.js .fr1.rv,.js .fr2.rv{animation:none!important}
+[data-aos]{pointer-events:auto!important}
+
+/* ---------- 6. background: dot grid on the page, slow aurora in the hero ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;background-image:radial-gradient(var(--ink) 1px,transparent 1.3px);background-size:22px 22px}
+.hero,.pagehead{position:relative;isolation:isolate}
+.hero::before,.pagehead::before{content:"";position:absolute;z-index:-1;inset:-14% -6%;pointer-events:none;border-radius:50%;filter:blur(46px);opacity:.55;
+  background:radial-gradient(40% 55% at 22% 38%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(38% 50% at 78% 62%,color-mix(in srgb,var(--accent-d) 16%,transparent),transparent 70%);
+  animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
+.pagehead::before{inset:-40% -8%}
+
+/* ---------- 7. navbar ---------- */
+nav{position:sticky;top:10px;margin:12px 0 6px;padding:10px 16px;background:var(--glass)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid transparent;border-radius:20px;box-shadow:none;transition:padding .3s ease,border-color .3s ease,box-shadow .3s ease,background .3s ease,top .3s ease}
+nav.scrolled{padding-block:6px;border-color:var(--line);box-shadow:var(--sh2)}
+nav::before{display:none!important}
+nav.scrolled .logo{font-size:19px}
+nav .logo{transition:font-size .3s ease}
+nav .logo svg .bolt,.bolt{fill:var(--accent);stroke:var(--accent-d)}
+#bar{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:80;background:var(--accent);box-shadow:none;border-radius:0 3px 3px 0}
+.menu>a[aria-current]::after,.menu>a:hover::after{background:var(--accent)}
+.menu a::after,.ddm::after{background:var(--accent)}
+.menu>a.on,.ddb.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.burger{border-radius:12px}
+.burger i{transition:transform .3s ease,opacity .2s,top .3s ease}
+@media(max-width:980px){nav.open .menu a,nav.open .menu .ddb{animation:itemin .35s both}}
+
+/* ---------- 8. icons (Lucide) and micro-interactions ---------- */
+.ic,svg.lucide{width:1.15em;height:1.15em;stroke-width:2;vertical-align:-.2em;flex:none;transition:transform .25s ease}
+.btn .ic,button .ic,a .ic{margin-inline:.25em}
+.btn:hover .ic,button:hover .ic,.card:hover .ic,.box:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.btn:hover .ic-arrow,.card:hover .ic-arrow{transform:translateX(4px)}
+html[dir=rtl] .btn:hover .ic-arrow,html[dir=rtl] .card:hover .ic-arrow{transform:translateX(-4px)}
+.ring b .ic{width:22px;height:22px;color:var(--accent)}
+.ring b{font-size:0}
+#topo .ic{color:var(--accent)}
+
+/* marquee */
+.marquee{overflow:hidden;position:relative;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee .track-m{display:flex;gap:14px;width:max-content;animation:marq 38s linear infinite}
+.marquee:hover .track-m{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font:600 14px var(--fb);direction:ltr;white-space:nowrap;box-shadow:var(--sh);transition:all .3s ease}
+.marquee span:hover{border-color:var(--accent);color:var(--accent);translate:0 -3px}
+.marquee .ic{color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
+html[dir=rtl] .marquee .track-m{animation-name:marqr}
+@keyframes marqr{to{transform:translateX(50%)}}
+
+/* ---------- 9. page transitions (View Transitions API, with a soft fade fallback) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtout .22s ease both}
+::view-transition-new(root){animation:vtin .32s ease both}
+@keyframes vtout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(8px)}}
+@supports not (view-transition-name:none){body{animation:vtin .4s ease both}}
+
+/* ---------- 10. reduced motion: calmer, never blank ---------- */
+html.rm .hero::before,html.rm .pagehead::before,html.rm .marquee .track-m,html.rm .ring,html.rm .btn.spark,html.rm .arcs path{animation:none!important}
+html.rm .hero>div:first-child>*,html.rm .pagehead>*,html.rm .hero>.stage{animation:none!important}
+html.rm [data-aos]{transform:none!important;transition-duration:.35s!important}
+html.nomotion [data-aos]{opacity:1!important;transform:none!important;transition:none!important}
+html.nomotion .hero::before,html.nomotion .pagehead::before,html.nomotion .marquee .track-m{animation:none!important}
+html.nomotion .hero>div:first-child>*,html.nomotion .pagehead>*,html.nomotion .hero>.stage{animation:none!important}
+html.rm .marquee,html.nomotion .marquee{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) *{scroll-behavior:auto!important}}
+.pagehead .eyebrow,.top .eyebrow{display:flex;width:max-content;max-width:100%;margin-bottom:10px}
