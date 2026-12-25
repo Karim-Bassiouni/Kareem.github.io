@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خطة التدريب | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/frames.css?v=14">
 <style>
 .top{padding:26px 0 10px}
 .top h1{font-size:clamp(32px,5vw,52px)}
 .top p{color:var(--soft);max-width:60ch}
 .summary{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:22px 0}
 .panel{background:var(--bg2);border:2px solid var(--line);border-radius:24px;padding:20px 22px}
-.pct{font:800 clamp(44px,7vw,68px)/1 "Baloo Bhaijaan 2",sans-serif;color:var(--cyan)}
+.pct{font:800 clamp(44px,7vw,68px)/1 "Alexandria",sans-serif;color:var(--cyan)}
 .track{position:relative;height:14px;border-radius:14px;background:var(--bg);border:2px solid var(--line);overflow:hidden;margin:12px 0 8px}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:14px;transition:width .6s cubic-bezier(.2,1.2,.4,1);position:relative}
 .fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#fff3 0 10px,transparent 10px 20px);animation:slide 1s linear infinite}
@@ -31,8 +32,8 @@ details.week{background:var(--bg2);border:2px solid var(--line);border-radius:22
 details.week[open]{border-color:var(--cyan)}
 summary{list-style:none;cursor:pointer;padding:16px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
 summary::-webkit-details-marker{display:none}
-.wn{width:44px;height:44px;border-radius:14px;background:var(--cyan);color:var(--on);display:grid;place-items:center;font:800 20px "Baloo Bhaijaan 2",sans-serif}
-.wt b{font:600 19px "Baloo Bhaijaan 2",sans-serif;display:block}
+.wn{width:44px;height:44px;border-radius:14px;background:var(--cyan);color:var(--on);display:grid;place-items:center;font:800 20px "Alexandria",sans-serif}
+.wt b{font:600 19px "Alexandria",sans-serif;display:block}
 .wt small{color:var(--soft)}
 .wc{font-weight:600;white-space:nowrap}
 .wc .tagnow{display:inline-block;background:var(--yellow);color:#231a00;border-radius:20px;padding:0 10px;font-size:12px;margin-inline-end:8px;animation:blinkled 1.6s infinite}
@@ -111,14 +112,14 @@ ul.tasks{list-style:none;margin:0;padding:0}
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/curriculum.js"></script>
-<script src="config.js"></script><script src="js/store.js"></script>
-<script src="js/common.js"></script>
-<script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js?v=14"></script>
+<script src="config.js?v=14"></script><script src="js/store.js?v=14"></script>
+<script src="js/common.js?v=14"></script>
+<script src="js/net.js?v=14"></script><script src="js/fx.js?v=14"></script><script src="js/world.js?v=14"></script><script src="js/buddy.js?v=14"></script>
 <script>
 document.documentElement.classList.add('js');
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
-var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var calm=false;
 function safe(f){try{return f()}catch(e){return null}}
 var th=safe(function(){return localStorage.getItem('pf_theme2')});if(th)document.documentElement.dataset.theme=th;
 KT.ui.nav('training.html');
@@ -193,5 +194,6 @@ P.onChange(function(){$$('details.week').forEach(function(d){openWeeks[d.dataset
 addEventListener('scroll',function(){var h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 render();
 </script>
+<script src="js/ui2.js?v=14"></script>
 </body>
 </html>

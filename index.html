@@ -6,12 +6,13 @@
 <title>Kareem Mohamed | IT Help Desk Portfolio</title>
 <meta name="description" content="Portfolio of Kareem Mohamed, IT Help Desk Specialist in Egypt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/frames.css?v=14">
 <style>
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;min-height:82vh;padding:20px 0 50px}
 .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.2}
-.type{font:600 clamp(20px,3vw,28px) "Baloo Bhaijaan 2",sans-serif;color:var(--cyan);min-height:1.8em;direction:ltr;text-align:start}
+.type{font:600 clamp(20px,3vw,28px) "Alexandria",sans-serif;color:var(--cyan);min-height:1.8em;direction:ltr;text-align:start}
 html[dir=rtl] .type{text-align:right}
 .type::after{content:"|";animation:caret .8s steps(1) infinite}
 .hero p{max-width:52ch;color:var(--soft)}
@@ -59,7 +60,7 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 #topo .node{cursor:pointer}
 #topo .node circle{fill:var(--bg2);stroke:var(--cyan);stroke-width:3;transition:fill .25s,r .25s}
 #topo .node:hover circle,#topo .node.on circle{fill:var(--cyan)}
-#topo text{fill:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;text-anchor:middle}
+#topo text{fill:var(--ink);font:600 14px "Readex Pro",sans-serif;text-anchor:middle}
 #topo .emoji{font-size:24px}
 #skillBox{background:var(--bg2);border-radius:22px;border:2px solid var(--cyan);padding:22px;min-height:210px}
 #skillBox span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 12px;margin:4px;direction:ltr;animation:pop .4s backwards}
@@ -77,7 +78,7 @@ section h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
 .rack i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blinkled 1s infinite}
 .rack i:nth-child(2){background:var(--yellow);animation-delay:.3s}.rack i:nth-child(3){animation-delay:.6s}
 .achbar{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:22px}
-.achbar b{font:800 44px/1 "Baloo Bhaijaan 2",sans-serif;color:var(--cyan)}
+.achbar b{font:800 44px/1 "Alexandria",sans-serif;color:var(--cyan)}
 .achbar small{display:block;color:var(--soft)}
 .track{height:14px;border-radius:14px;background:var(--bg2);border:2px solid var(--line);overflow:hidden}
 .fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--yellow));transition:width .8s}
@@ -130,7 +131,7 @@ footer{text-align:center;padding:50px 0 190px}
 #buddy{width:250px}
 .photos{height:400px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
 
 /* ---- Volt Light hero + sections ---- */
 .tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 11%,transparent);border-radius:30px;padding:2px 14px;margin-bottom:6px}
@@ -154,8 +155,8 @@ section h2::after{content:"";display:block;width:64px;height:4px;border-radius:4
 .lv{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:16px 18px 14px;box-shadow:var(--sh)}
 .lv::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--sky),var(--yellow),var(--vio),var(--sky));background-size:200% 100%;animation:slide 3s linear infinite}
 @keyframes slide{to{background-position:-200% 0}}
-.lv b{display:block;font:800 32px/1.2 "Baloo Bhaijaan 2",sans-serif;color:var(--cyan)}
-.lv.now b{font-size:17px;line-height:1.55;color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:600}
+.lv b{display:block;font:800 32px/1.2 "Alexandria",sans-serif;color:var(--cyan)}
+.lv.now b{font-size:17px;line-height:1.55;color:var(--ink);font-family:"Readex Pro",Tahoma,sans-serif;font-weight:600}
 .lv small{display:block;color:var(--soft);font-size:13px}
 @media(max-width:820px){
 .live{grid-template-columns:1fr 1fr}.lv.now{grid-column:1/-1}
@@ -173,13 +174,16 @@ section{padding:44px 0}
 <nav id="nav">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffd400" stroke="#e0a800" stroke-width="1" stroke-linejoin="round"/></svg>Kareem.IT</a>
   <div class="menu" id="menu">
-    <a href="#about" data-t="nAbout"></a>
-    <a href="#skills" data-t="nSkills"></a>
-    <a href="#journey" data-t="nJourney"></a>
-    <a href="#achievements" data-t="nAch"></a>
-    <a href="#practice" data-t="nPractice"></a>
-    <a href="#projects" data-t="nProjects"></a>
+    <div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false"><span data-t="nG1"></span><i class="chev"></i></button><div class="ddm" role="menu">
+      <a role="menuitem" href="#about" data-t="nAbout"></a>
+      <a role="menuitem" href="#skills" data-t="nSkills"></a>
+      <a role="menuitem" href="#journey" data-t="nJourney"></a></div></div>
+    <div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false"><span data-t="nG2"></span><i class="chev"></i></button><div class="ddm" role="menu">
+      <a role="menuitem" href="#achievements" data-t="nAch"></a>
+      <a role="menuitem" href="#practice" data-t="nPractice"></a>
+      <a role="menuitem" href="#projects" data-t="nProjects"></a></div></div>
     <a href="training.html" data-t="nTrain"></a>
+    <a href="learn.html" data-t="nLearn"></a>
     <a href="#contact" data-t="nContact"></a>
     <div class="tools"><button id="lang" type="button"></button><button id="theme" type="button" aria-label="theme">🌓</button></div>
   </div>
@@ -302,16 +306,16 @@ section{padding:44px 0}
 </footer>
 </div>
 
-<script src="js/curriculum.js"></script>
-<script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script>
-<script>window.KT_BUDDY_CHAT_ONLY=true</script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js?v=14"></script>
+<script src="config.js?v=14"></script><script src="js/store.js?v=14"></script><script src="js/common.js?v=14"></script>
+<script>window.KT_BUDDY_CHAT_ONLY=true</script><script src="js/net.js?v=14"></script><script src="js/fx.js?v=14"></script><script src="js/world.js?v=14"></script><script src="js/buddy.js?v=14"></script>
 <script>
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm=false;
 const T={ar:{
-nContact:'تواصل',status:'متصل وشغّال ⚡',liveNow:'بذاكر دلوقتي',livePct:'من الخطة خلصت',liveDone:'مهمة منجزة',liveStreak:'يوم ورا بعض',nAbout:'عني',nSkills:'مهاراتي',nJourney:'رحلتي',nProjects:'مشاريعي',nTrain:'خطة التدريب',
+nContact:'تواصل',nG1:'عني',nG2:'أعمالي',nLearn:'المنهج',status:'متصل وشغّال ⚡',liveNow:'بذاكر دلوقتي',livePct:'من الخطة خلصت',liveDone:'مهمة منجزة',liveStreak:'يوم ورا بعض',nAbout:'عني',nSkills:'مهاراتي',nJourney:'رحلتي',nProjects:'مشاريعي',nTrain:'خطة التدريب',
 name:'كريم محمد',intro:'أخصائي دعم فني خريج فيزياء وحاسب. بشخّص مشاكل الأجهزة والبرامج والشبكة وبحلها، وهدفي أبقى مهندس شبكات.',
 cv:'حمّل الـ CV',talk:'كلّمني',hAbout:'مين أنا؟',
 about:'خريج فيزياء وعلوم حاسب من جامعة المنوفية (2022). شغال دلوقتي في الدعم الفني، ومتدرب على إدارة ويندوز وأساسيات الشبكات، وبحب أوصل لأصل المشكلة.',
@@ -328,7 +332,7 @@ chips:{who:'مين كريم؟',can:'بيعرف يعمل إيه؟',work:'شغال
 say:{hi:'أهلاً! أنا كريم الكرتوني 👋 اسألني من الزراير اللي تحت، أو انزل وأنا معاك.',who:'أنا كريم محمد، خريج فيزياء وحاسب من المنوفية، وشغال دعم فني.',can:'ويندوز، صيانة أجهزة وطابعات، حسابات وصلاحيات، وأساسيات شبكات: IP و VLAN و DNS و DHCP.',work:'في شركة السويس للصلب، IT Help Desk من ديسمبر 2025.',reach:'من الزراير اللي في آخر الصفحة: إيميل أو LinkedIn أو GitHub. ونزّل الـ CV من فوق!',look:'إيه رأيك في اللوك ده؟ 😎',poke:['آي! بتزغزغني 😄','عندك مشكلة في الجهاز؟ جرّبت تعمل Restart؟ 😂','ping كريم... Reply received ✅'],
 about:'دي صوري الحقيقية… الكرتون أحلى، صح؟ 😄',work_s:'هنا بقى شغلي اليومي: مستخدم عنده مشكلة، وأنا أحلها.',skills:'دوس على أي جهاز في الشبكة وأنا أقولك أعرف فيه إيه.',journey:'دي الكورسات اللي خلصتها، ولسه فيه جاي كتير 💪',practice:'بدرّب نفسي هنا، وتحداني لو عايز 😎',ach:'ده شغلي في الخطة، بيتحدث لوحده كل ما أخلّص حاجة 📈',projects:'بنيت معمل في البيت عشان أكسر وأصلّح براحتي.',contact:'وصلت للآخر! ابعتلي، مش بعضّ 😄'}},
 en:{
-nContact:'Contact',status:'Online and working ⚡',liveNow:'Studying now',livePct:'of the plan done',liveDone:'tasks done',liveStreak:'day streak',nAbout:'About',nSkills:'Skills',nJourney:'Courses',nProjects:'Projects',nTrain:'Training plan',
+nContact:'Contact',nG1:'About me',nG2:'My work',nLearn:'Curriculum',status:'Online and working ⚡',liveNow:'Studying now',livePct:'of the plan done',liveDone:'tasks done',liveStreak:'day streak',nAbout:'About',nSkills:'Skills',nJourney:'Courses',nProjects:'Projects',nTrain:'Training plan',
 name:'Kareem Mohamed',intro:'IT Help Desk specialist with a Physics & Computer Science degree. I diagnose and fix hardware, software and network problems, and I am working toward a network engineering career.',
 cv:'Download CV',talk:'Contact me',hAbout:'About me',
 about:'Physics & Computer Science graduate from Menoufia University (2022). I work in IT support, trained in Windows administration and networking fundamentals, and I like getting to the root of a problem.',
@@ -488,12 +492,13 @@ function renderLive(){
 }
 KT.progress.onChange(renderLive);
 /* ---------- navbar: hamburger + section highlight ---------- */
-KT.ui.burger($('#nav'));
+KT.ui.burger($('#nav'));KT.ui.dd($('#nav'));
 const spyLinks=Object.fromEntries($$('.menu a[href^="#"]').map(a=>[a.getAttribute('href').slice(1),a]));
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;$$('.menu a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));const a=spyLinks[en.target.id];if(a)a.setAttribute('aria-current','true')}),{rootMargin:'-40% 0px -55% 0px'});
 Object.keys(spyLinks).forEach(id=>{const e=document.getElementById(id);if(e)spy.observe(e)});
 buildTopo();showSkill(0);renderLang();renderLive();
 setTimeout(()=>{replay('wave',2600);speak(T[lang].say.hi)},700);
 </script>
+<script src="js/ui2.js?v=14"></script>
 </body>
 </html>

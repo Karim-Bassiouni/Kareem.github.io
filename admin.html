@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحتي | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/frames.css?v=14">
 <style>
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .pane{display:none}.pane.on{display:block}
@@ -88,7 +89,7 @@
  <h3 style="margin-top:22px">زيارات آخر 14 يوم</h3><p class="small">عدّاد بسيط: بيزيد 1 لكل صفحة مرة في الجلسة، من غير كوكيز ولا IP ولا أي بيانات عن الزائر.</p><div id="hits" class="small"></div>
 </section>
 </div>
-<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js?v=14"></script><script src="config.js?v=14"></script><script src="js/store.js?v=14"></script><script src="js/common.js?v=14"></script><script src="js/net.js?v=14"></script><script src="js/fx.js?v=14"></script><script src="js/world.js?v=14"></script><script src="js/buddy.js?v=14"></script>
 <script>
 var U=KT.ui,$=U.$,$$=U.$$;U.nav('admin.html');U.bar();
 var images=[];
@@ -145,5 +146,6 @@ $('#imp').onclick=function(){$('#file').click()};
 $('#file').onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{KT.backup.importJSON(rd.result);U.toast('اتسترجعت البيانات')}catch(x){U.toast('الملف مش نسخة احتياطية صالحة')}};rd.readAsText(f);e.target.value=''};
 $('#wipe').onclick=function(){if(confirm('هيتمسح كل التقدم والإنجازات والمشاريع من الجهاز ده. متأكد؟ خد نسخة احتياطية الأول.'))KT.backup.wipe()};
 </script>
+<script src="js/ui2.js?v=14"></script>
 </body>
 </html>

@@ -5,12 +5,12 @@
   U.$=function(s,r){return(r||document).querySelector(s)};
   U.$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   U.esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  U.calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  U.calm=false;
   U.safe=function(f){try{return f()}catch(e){return null}};
   var th=U.safe(function(){return localStorage.getItem('pf_theme2')});if(th)document.documentElement.dataset.theme=th;
   U.toast=function(m){var t=U.$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.append(t)}
     t.textContent=m;t.classList.add('show');clearTimeout(U.toast.h);U.toast.h=setTimeout(function(){t.classList.remove('show')},3200)};
-  var LINKS=[['index.html','البورتفوليو'],['training.html','خطة التدريب'],['learn.html','المنهج'],['quiz.html','كويزات'],['helpdesk.html','تمارين Help Desk'],['tools.html','أدوات'],['lab.html','لاب Cisco'],['notes.html','ملاحظات'],['cv.html','CV'],['admin.html','لوحتي']];
+  var LINKS=[['index.html','البورتفوليو'],{g:'التعلّم',items:[['training.html','خطة التدريب'],['learn.html','المنهج'],['quiz.html','كويزات'],['lab.html','لاب Cisco']]},{g:'تدرّب وجرّب',items:[['helpdesk.html','تمارين Help Desk'],['tools.html','أدوات'],['notes.html','ملاحظات']]},['cv.html','CV'],['admin.html','لوحتي']];
   U.bolt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#ffd400" stroke="#e0a800" stroke-width="1" stroke-linejoin="round"/></svg>';
   /* Hamburger: toggles a vertical menu on small screens. Safe to call again after the nav is re-rendered. */
   U.burger=function(n){
@@ -22,15 +22,28 @@
       document.addEventListener('click',function(e){var nv=U.$('nav.open');if(nv&&!nv.contains(e.target)){nv.classList.remove('open');var bb=nv.querySelector('.burger');if(bb)bb.setAttribute('aria-expanded','false')}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'){var nv=U.$('nav.open');if(nv){nv.classList.remove('open');var bb=nv.querySelector('.burger');if(bb){bb.setAttribute('aria-expanded','false');bb.focus()}}}});
       addEventListener('resize',function(){if(innerWidth>980){var nv=U.$('nav.open');if(nv)nv.classList.remove('open')}})}};
+  /* Dropdown groups: hover opens on desktop, click or keyboard everywhere. */
+  U.dd=function(n){
+    var all=U.$$('.dd',n);
+    function close(except){all.forEach(function(x){if(x!==except){x.classList.remove('open');var b=x.querySelector('.ddb');if(b)b.setAttribute('aria-expanded','false')}})}
+    all.forEach(function(x){var b=x.querySelector('.ddb');
+      b.onclick=function(e){e.stopPropagation();var open=!x.classList.contains('open');close(x);x.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false')};
+      x.addEventListener('keydown',function(e){if(e.key==='Escape'){close();b.focus()}})});
+    U.$$('.ddm a',n).forEach(function(a){a.addEventListener('click',function(){close();n.classList.remove('open')})});
+    if(!U.dd.bound){U.dd.bound=true;document.addEventListener('click',function(e){U.$$('.dd.open').forEach(function(x){if(!x.contains(e.target)){x.classList.remove('open');var b=x.querySelector('.ddb');if(b)b.setAttribute('aria-expanded','false')}})})}};
   U.nav=function(active){
     var n=U.$('#nav');if(!n)return;U.nav.active=active;
     n.innerHTML='<a class="logo" href="index.html">'+U.bolt+'Kareem.IT</a>'+
       '<div class="menu" id="menu">'+
-      LINKS.map(function(l){return'<a href="'+l[0]+'"'+(l[0]===active?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+
+      LINKS.map(function(l){
+        if(l.g){var on=l.items.some(function(x){return x[0]===active});
+          return'<div class="dd"><button type="button" class="ddb" aria-haspopup="true" aria-expanded="false"'+(on?' aria-current="true"':'')+'>'+l.g+'<i class="chev"></i></button><div class="ddm" role="menu">'+
+            l.items.map(function(x){return'<a role="menuitem" href="'+x[0]+'"'+(x[0]===active?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></div>'}
+        return'<a href="'+l[0]+'"'+(l[0]===active?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join('')+
       '<div class="tools">'+(KT.remote?(KT.auth.isOwner()?'<button id="out" type="button" class="chip" aria-label="تسجيل الخروج">خروج</button>':'<span class="small" id="vm" title="الموقع للعرض فقط">وضع الزائر</span>'):'')+
       '<button id="motion" type="button" aria-label="تشغيل أو إيقاف الحركة" title="الحركة">✨</button><button id="theme" type="button" aria-label="الوضع الفاتح والداكن">🌓</button></div></div>'+
       '<button class="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>';
-    U.burger(n);
+    U.burger(n);U.dd(n);
     U.$('#motion').onclick=function(){var off=U.safe(function(){return localStorage.getItem('pf_motion')==='off'});U.safe(function(){localStorage.setItem('pf_motion',off?'on':'off')});location.reload()};
     var o=U.$('#out');if(o)o.onclick=function(){KT.auth.logout().then(function(){U.toast('اتسجل الخروج')})};
     U.$('#theme').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';U.safe(function(){localStorage.setItem('pf_theme2',r.dataset.theme)})}};

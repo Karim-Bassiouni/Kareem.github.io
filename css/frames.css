@@ -1,0 +1,98 @@
+/* Frames, electric borders, calm hover motion, scroll entrances, and the dropdown navigation.
+   Loaded after base.css on every page. Fonts: Alexandria (headings) + Readex Pro (text). */
+:root{--fh:"Alexandria","Readex Pro",Tahoma,sans-serif;--fb:"Readex Pro","Alexandria",Tahoma,sans-serif}
+body{font-family:var(--fb)}
+h1,h2,h3,h4,nav .logo{font-family:var(--fh);letter-spacing:0}
+h1,h2{font-weight:700}
+
+/* ---------- the frame ---------- */
+.fr{position:relative;isolation:isolate;border-radius:24px}
+.fr.fr{background:color-mix(in srgb,var(--bg2) 93%,transparent)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)}
+.wrap>.fr1.fr{padding:clamp(18px,3vw,34px)!important;margin:18px 0!important}
+.fr2.fr{border-radius:18px}
+.fr2.fr{transition:translate .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s,border-color .35s,background .35s}
+.fr2.fr:hover{translate:0 -3px;box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--cyan) 45%,var(--line))!important}
+.fr1.fr{transition:box-shadow .45s,border-color .45s}
+.fr1.fr:hover{box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--cyan) 35%,var(--line))!important}
+/* a soft light that follows the pointer inside the frame */
+.fr.fr:hover{background-image:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--sky) 11%,transparent),transparent 65%)!important}
+
+/* electric current running around the border */
+.fr::before,nav::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--a),transparent 0 58%,var(--sky) 70%,#fff 75%,var(--yellow) 80%,transparent 92% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;transition:opacity .4s}
+nav::before{opacity:.75;animation:rot 9s linear infinite}
+.fr1.on::before{animation:rot 9s linear infinite}
+.fr1:hover::before{opacity:1;animation-duration:4.5s}
+.fr2::before{opacity:0}
+.fr2:hover::before{opacity:1;animation:rot 5s linear infinite}
+.nomotion .fr::before,.nomotion nav::before{animation:none!important}
+
+/* headings and text react gently */
+.fr h2,.fr h3{transition:color .3s,transform .35s cubic-bezier(.2,.9,.3,1)}
+.fr:hover>h2,.fr:hover>h3{color:var(--cyan)}
+.fr2:hover h3,.fr2:hover h4{transform:translateX(-3px)}
+.fr p a,.fr li a{background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/0 2px no-repeat;text-decoration:none;transition:background-size .3s,color .2s}
+.fr p a:hover,.fr li a:hover{background-size:100% 2px}
+
+/* ---------- things enter, and ride up over each other, as you scroll ---------- */
+@keyframes frin{from{opacity:0;transform:translateY(70px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes frside{from{opacity:0;transform:translateX(var(--sx,40px)) scale(.96)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  .js .fr1.rv{animation:frin linear both;animation-timeline:view();animation-range:entry 0px entry 360px}
+  .js .fr2.rv{animation:frside linear both;animation-timeline:view();animation-range:entry 0px entry 280px}
+}
+/* browsers without scroll-driven animation: same entrances with a small observer */
+.sdf .rv{opacity:0;transform:translateY(44px) scale(.97);transition:opacity .7s,transform .75s cubic-bezier(.2,1,.3,1)}
+.sdf .fr2.rv{transform:translateX(var(--sx,36px)) scale(.97)}
+.sdf .rv.rvin{opacity:1;transform:none}
+.nomotion .rv{animation:none!important;opacity:1!important;transform:none!important}
+
+/* ---------- navigation with dropdowns ---------- */
+nav{overflow:visible}
+.menu{flex-wrap:nowrap}
+.menu>a,.ddb{position:relative;color:var(--soft);font:500 14.5px var(--fb);padding:7px 10px;border-radius:12px;white-space:nowrap;cursor:pointer;text-decoration:none;transition:color .2s,background .25s}
+.ddb{background:transparent;border:0;min-height:0;display:inline-flex;align-items:center;gap:6px;box-shadow:none}
+.menu>a:hover,.ddb:hover,.dd.open>.ddb,.dd:focus-within>.ddb{color:var(--ink);background:color-mix(in srgb,var(--cyan) 8%,transparent);transform:none;box-shadow:none;border:0}
+.ddb[aria-current]{color:var(--ink);font-weight:600}
+.chev{width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s;display:inline-block}
+.dd.open>.ddb .chev{transform:rotate(225deg) translateY(-1px)}
+.dd{position:relative}
+.ddm{position:absolute;top:calc(100% + 12px);inset-inline-start:-6px;min-width:230px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);display:flex;flex-direction:column;gap:2px;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top center;transition:opacity .22s,transform .28s cubic-bezier(.2,1.1,.3,1),visibility 0s .28s;z-index:60}
+.ddm::before{content:"";position:absolute;top:-14px;inset-inline:0;height:14px}
+.ddm::after{content:"";position:absolute;top:0;inset-inline:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--sky),var(--yellow));opacity:.9}
+.ddm a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:14.5px;text-decoration:none;transition:background .2s,padding-inline-start .25s}
+.ddm a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,box-shadow .2s;flex:none}
+.ddm a:hover{background:color-mix(in srgb,var(--cyan) 9%,transparent);padding-inline-start:18px}
+.ddm a:hover::before,.ddm a[aria-current]::before{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.ddm a[aria-current]{font-weight:600}
+@media(hover:hover) and (min-width:981px){.dd:hover>.ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}}
+.dd.open>.ddm,.dd:focus-within>.ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd.open .ddm a{animation:itemin .3s both}
+.dd.open .ddm a:nth-child(2){animation-delay:.04s}.dd.open .ddm a:nth-child(3){animation-delay:.08s}.dd.open .ddm a:nth-child(4){animation-delay:.12s}
+.menu .tools button{font-family:var(--fb)}
+
+@media(max-width:980px){
+  .menu{max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain}
+  .menu>a,.ddb{font-size:16px;padding:12px 14px;min-height:48px;width:100%;justify-content:space-between;color:var(--ink);border-radius:14px}
+  .dd{width:100%}
+  .ddm{position:static;min-width:0;border:0;box-shadow:none;background:transparent;padding:0 6px 0 6px;max-height:0;overflow:hidden;opacity:1;visibility:visible;transform:none;transition:max-height .35s ease;transition-delay:0s}
+  .ddm::before,.ddm::after{display:none}
+  .dd.open>.ddm{max-height:320px}
+  .dd:focus-within>.ddm:not(:hover){max-height:0}
+  .dd.open:focus-within>.ddm{max-height:320px}
+  .ddm a{padding:11px 14px;font-size:15px}
+}
+.ddm a{position:relative}.ddm a::after{display:none!important}
+.kwa img{transition:translate .28s ease-out,rotate .28s ease-out}
+.kwa.scr img{animation:kwhop .34s ease-in-out infinite}
+
+/* ===== press interactions ===== */
+button,.btn,a.btn,.chip,.tab,.ddb,.menu>a,[role=button]{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button:not(.nopress):active,.btn:active,.chip:active,.tab:active,[role=button]:active{scale:.96;transition:scale .12s ease}
+button,.btn,.chip,.tab{transition:scale .25s cubic-bezier(.2,1.2,.3,1),background .2s,box-shadow .2s,border-color .2s,color .2s}
+.rpl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(34,211,238,.45),rgba(250,204,21,.25) 55%,transparent 70%);transform:scale(0);opacity:.9;animation:rpl .6s ease-out forwards}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+.nomotion .rpl{display:none}
+.fr2:active{scale:.992;transition:scale .12s}

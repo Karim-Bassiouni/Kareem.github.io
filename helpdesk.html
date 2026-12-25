@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تمارين Help Desk | Kareem.IT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/frames.css?v=14">
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:18px 0}
 .sc{text-align:start;border-radius:20px;padding:14px 16px;line-height:1.6}
@@ -24,7 +25,7 @@
 .step label.p0{background:#e8453c26;border-color:var(--coral)}
 .fb{display:none;margin-top:8px;color:var(--soft)}.step.done .fb{display:block}
 .result{margin:18px 0;padding:18px 22px;border-radius:22px;border:2px solid var(--yellow);display:none}
-.result.show{display:block}.result b{font:800 40px "Baloo Bhaijaan 2",sans-serif;color:var(--ytext)}
+.result.show{display:block}.result b{font:800 40px "Alexandria",sans-serif;color:var(--ytext)}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@
 <div id="play"></div>
 <div class="result" id="result" role="status"></div>
 </div>
-<script src="js/curriculum.js"></script><script src="config.js"></script><script src="js/store.js"></script><script src="js/helpdesk-data.js"></script><script src="js/common.js"></script><script src="js/net.js"></script><script src="js/fx.js"></script><script src="js/world.js"></script><script src="js/buddy.js"></script>
+<script src="js/curriculum.js?v=14"></script><script src="config.js?v=14"></script><script src="js/store.js?v=14"></script><script src="js/helpdesk-data.js?v=14"></script><script src="js/common.js?v=14"></script><script src="js/net.js?v=14"></script><script src="js/fx.js?v=14"></script><script src="js/world.js?v=14"></script><script src="js/buddy.js?v=14"></script>
 <script>
 var U=KT.ui,$=U.$,$$=U.$$,S=KT.helpdesk,cur=null,orders=[],graded=false;
 U.nav('helpdesk.html');U.bar();
@@ -94,5 +95,6 @@ $('#aiGrade').onclick=function(){var a=$('#aiAns').value.trim();if(a.length<15){
     $('#aiMsg').textContent=extra}).catch(function(x){$('#aiMsg').textContent=err(x)}).then(function(){b.disabled=false})};
 aiShow();KT.onChange(aiShow);(KT.ready||Promise.resolve()).then(aiShow);
 </script>
+<script src="js/ui2.js?v=14"></script>
 </body>
 </html>

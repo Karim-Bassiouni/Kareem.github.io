@@ -73,9 +73,9 @@ html[dir=rtl] .les .go{transform:scaleX(-1)}
 .scene{padding:14px 14px 16px!important}
 #sbox{min-height:120px}
 #sbox svg{width:100%;height:auto;display:block;max-width:100%}
-#sbox svg .nl{font:700 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;fill:var(--ink)}
+#sbox svg .nl{font:700 14px "Readex Pro",Tahoma,sans-serif;fill:var(--ink)}
 #sbox svg .ns{font:600 11px ui-monospace,Consolas,monospace;fill:var(--soft)}
-#sbox svg .nn{font:700 11.5px "IBM Plex Sans Arabic",Tahoma,sans-serif;fill:#fff}
+#sbox svg .nn{font:700 11.5px "Readex Pro",Tahoma,sans-serif;fill:#fff}
 #sbox svg .pl{font:700 11px ui-monospace,Consolas,monospace;fill:var(--ink)}
 #sbox svg .dot{filter:drop-shadow(0 0 6px currentColor)}
 .cap{min-height:3.8em;margin:10px 0 6px;padding:12px 16px;border-radius:16px;background:var(--glow1);line-height:1.85;font-size:16px}

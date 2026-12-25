@@ -2,7 +2,7 @@
    and visitors of his pop out of random places with salawat, motivation and laughs. Sprites come from the character sheets. */
 (function(){
   var KT=window.KT=window.KT||{},W=KT.world={hidden:false};
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm=false;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   if(ls('pf_motion')==='off')calm=true;
   var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
@@ -18,7 +18,7 @@
   var css='#kw{position:fixed;inset:0;z-index:39;pointer-events:none;overflow:hidden}'+
   '.kwa{position:absolute;left:0;top:0;pointer-events:none;will-change:transform,left,top;direction:rtl}'+
   '.kwa img{display:block;height:var(--h,150px);width:auto;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 8px 8px #0006);user-select:none;-webkit-user-drag:none;transform-origin:50% 100%}'+
-  '.kwa .bub{position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;min-width:96px;max-width:230px;width:max-content;background:#fff;color:#0d2748;border-radius:16px;padding:8px 13px;font:600 13.5px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:center;box-shadow:0 10px 28px #0005;transition:opacity .25s,transform .25s;pointer-events:none;z-index:2}'+
+  '.kwa .bub{position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;min-width:96px;max-width:230px;width:max-content;background:#fff;color:#0d2748;border-radius:16px;padding:8px 13px;font:600 13.5px/1.7 "Readex Pro",Tahoma,sans-serif;text-align:center;box-shadow:0 10px 28px #0005;transition:opacity .25s,transform .25s;pointer-events:none;z-index:2}'+
   '.kwa .bub::after{content:"";position:absolute;top:100%;left:calc(50% - 9px + var(--tx,0px));border:9px solid transparent;border-top-color:#fff;border-bottom:0}'+
   '.kwa .bub.off{opacity:0;transform:translateY(8px) scale(.9)}.kwa.below .bub{bottom:auto;top:calc(100% + 6px)}.kwa.below .bub::after{top:auto;bottom:100%;border-top:0;border-bottom:9px solid #fff}'+
   '.kwa .prop{position:absolute;font-size:30px;pointer-events:none;animation:kwprop 1.6s ease-in-out infinite}'+
@@ -33,9 +33,9 @@
   '.kwa.mute .bub{display:none}'+
   '.kwpuff{position:absolute;font-size:44px;pointer-events:none;animation:kwpuff .8s ease-out forwards}@keyframes kwpuff{from{transform:scale(.3);opacity:1}to{transform:scale(1.6) translateY(-14px);opacity:0}}'+
   '.kwball{position:absolute;font-size:30px;pointer-events:none}'+
-  '#kwctl{position:fixed;left:12px;top:12px;z-index:43;border-radius:20px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:600 13px "IBM Plex Sans Arabic",Tahoma,sans-serif;padding:3px 12px;cursor:pointer;opacity:.85}'+
+  '#kwctl{position:fixed;left:12px;top:12px;z-index:43;border-radius:20px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:600 13px "Readex Pro",Tahoma,sans-serif;padding:3px 12px;cursor:pointer;opacity:.85}'+
   '#kwmenu{position:fixed;left:12px;top:48px;z-index:43;background:var(--bg2);color:var(--ink);border:2px solid var(--cyan);border-radius:16px;padding:8px;display:none;flex-direction:column;gap:6px;direction:rtl;box-shadow:0 12px 30px #0006}#kwmenu.on{display:flex}'+
-  '#kwmenu button{font:13px "IBM Plex Sans Arabic",Tahoma,sans-serif;text-align:start;padding:5px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}#kwmenu button[aria-pressed="true"]{border-color:var(--ytext)}'+
+  '#kwmenu button{font:13px "Readex Pro",Tahoma,sans-serif;text-align:start;padding:5px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}#kwmenu button[aria-pressed="true"]{border-color:var(--ytext)}'+
   '@media print{#kw,#kwctl,#kwmenu{display:none!important}}';
   var st=document.createElement('style');st.textContent=css;document.head.append(st);
 
@@ -159,7 +159,16 @@
     addEventListener('resize',function(){R.style.setProperty('--h',H()+'px');R.style.top=groundY()+'px';place(R,Math.min(rx,innerWidth-w(R)-6))});
     var n=0,tm=null;R.im.addEventListener('click',function(){clearTimeout(tm);tm=setTimeout(function(){cls(R,'jump',650);var P=['أيوه؟ 😄','متدوّخنيش! 😂','اضغط مرتين وكلّمني 💬','أنا عايش هنا في الموقع 🏠','صلّ على النبي ﷺ'];bubble(R,P[n++%P.length],2800)},230)});
     R.im.addEventListener('dblclick',function(){clearTimeout(tm);KT.buddy&&KT.buddy.open()});
+    /* he looks toward the pointer and bounces a little while you scroll */
+    var lx=0,ly=0,lraf=0;
+    addEventListener('pointermove',function(e){lx=e.clientX/innerWidth-.5;ly=e.clientY/innerHeight-.5;if(lraf)return;lraf=requestAnimationFrame(function(){lraf=0;
+      if(R.classList.contains('sleep'))return;R.im.style.rotate=(lx*7)+'deg';R.im.style.translate=(lx*14)+'px '+(ly*6)+'px'})},{passive:true});
+    var lastY=scrollY,st=0;
+    addEventListener('scroll',function(){var dy=scrollY-lastY;lastY=scrollY;if(Math.abs(dy)<2||R.classList.contains('sleep'))return;
+      R.classList.add('scr');R.im.style.translate=(lx*14)+'px '+Math.max(-22,Math.min(22,-dy*.7))+'px';
+      clearTimeout(st);st=setTimeout(function(){R.classList.remove('scr');R.im.style.translate=(lx*14)+'px '+(ly*6)+'px'},180)},{passive:true});
     setTimeout(function(){W.react('hello',rnd(PAGE[page]||PAGE.index),4000)},1000);
     if(!calm){setTimeout(routine,7000);loop()}}
-  if(document.readyState==='loading')addEventListener('DOMContentLoaded',boot);else boot();
+  function safeBoot(){try{boot()}catch(e){try{console.warn('world',e)}catch(_){}}}
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',safeBoot);else safeBoot();
 })();
